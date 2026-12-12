@@ -228,4 +228,22 @@ def maestro():
          'Agent attacks <em>cross layers</em>; your threat model must too.', 'A poisoned record (L2) steers the agent (L3) into an action in the ecosystem (L7).',
          'Source: Cloud Security Alliance, MAESTRO (Feb 2025); v2 expected Jan 2027.', css)
 
-for f in (owasp, rmf, genai, iso, atlas, maestro): f()
+# ---------- Cover (for the PDF carousel) ----------
+def cover():
+    F = [('ISO/IEC 42001','2023','The AI management system you can certify'),
+         ('NIST AI RMF','AI 100-1, v1.0','How an organisation governs AI risk'),
+         ('NIST AI 600-1','Generative AI Profile','The 12 risks generative AI adds'),
+         ('OWASP Top 10s','LLM and Agentic, 2026','The risks a builder must design against'),
+         ('CSA MAESTRO','agentic threat modeling','How to threat-model an agent system'),
+         ('MITRE ATLAS','release 2026.11','What attackers actually do to AI')]
+    rows = ''.join(f'<div class="cv"><b>{i + 1}</b><div><p class="n">{e(a)} <span>{e(b)}</span></p><p class="q">{e(c)}</p></div></div>' for i, (a, b, c) in enumerate(F))
+    body = f'<div class="cvs">{rows}</div>'
+    css = """.ax{display:flex;align-items:center;gap:12px;font-size:16px;font-weight:700;color:#6b6870;letter-spacing:.08em;text-transform:uppercase;margin-top:18px}.ax i{flex:1;height:3px;background:#19171d}
+.cvs{display:grid;gap:12px;position:relative}.cv{display:flex;gap:20px;align-items:center;background:#fff;border:2px solid #dedcdf;border-radius:6px;padding:22px 24px}
+.cv:nth-child(5),.cv:nth-child(6){border:3px solid #d53f8c}.cv>b{font-size:44px;font-weight:800;color:#d53f8c;width:40px}
+.cv .n{font-size:28px;font-weight:800;line-height:1.15}.cv .n span{font-size:18px;font-weight:600;color:#6b6870;margin-left:6px}.cv .q{font-size:20px;color:#3d3a42;margin-top:2px}"""
+    page('0-cover', 'AI security frameworks · Dec 2026', 'Six AI security frameworks,', 'one diagram each.', body,
+         'They answer <em>different questions</em>. Use them together.', 'From governance (1) to attacks (6). Swipe for one framework per page.',
+         'Versions checked 12 Dec 2026. Sources on each page.', css)
+
+for f in (cover, owasp, rmf, genai, iso, atlas, maestro): f()

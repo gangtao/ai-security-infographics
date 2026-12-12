@@ -25,6 +25,8 @@ Versions checked 12 Dec 2026.
 
 ## Post images
 
+`posts/ai-security-frameworks.pdf` is all posters as one 7-page carousel (cover, then governance to attacks: ISO/IEC 42001, NIST AI RMF, NIST AI 600-1, OWASP, CSA MAESTRO, MITRE ATLAS), ready for a LinkedIn document post.
+
 `posts/` holds one 1080×1350 social image per framework (PNG at 2x), with the HTML each is rendered from. To change one, edit `posts/gen.py`, then run `python3 posts/gen.py && sh posts/render.sh` (needs Google Chrome).
 
 ## Other frameworks, for later
