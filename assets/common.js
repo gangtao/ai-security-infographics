@@ -23,3 +23,13 @@ window.U = {
   // on narrow screens, bring the panel into view after a pick
   reveal(panel) { if (matchMedia('(max-width:1100px)').matches) panel.scrollIntoView({behavior: 'smooth', block: 'start'}); }
 };
+// Poster / interactive view: poster by default, interactive when the link points at an item
+{
+  const sw = document.querySelector('.switch');
+  if (sw) {
+    const set = v => { document.body.dataset.view = v; sw.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.view === v))); dispatchEvent(new Event('resize')); };
+    set(location.hash.length > 1 ? 'live' : 'poster');
+    sw.addEventListener('click', e => { const b = e.target.closest('[data-view]'); if (b) set(b.dataset.view); });
+    addEventListener('hashchange', () => { if (location.hash.length > 1) set('live'); });
+  }
+}
