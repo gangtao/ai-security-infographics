@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI security frameworks</title>
-<meta name="claude:search" content="Hub page for five interactive infographics on AI security frameworks: OWASP Top 10 for LLM and Agentic Applications, NIST AI RMF, NIST AI 600-1 Generative AI Profile, ISO/IEC 42001 and MITRE ATLAS. A spectrum places each framework between organisational governance and technical attacks, with versions and counts, and links to one diagram per framework.">
+<meta name="claude:search" content="Hub page for six interactive infographics on AI security frameworks: OWASP Top 10 for LLM and Agentic Applications, NIST AI RMF, NIST AI 600-1 Generative AI Profile, ISO/IEC 42001 and MITRE ATLAS and CSA MAESTRO. A spectrum places each framework between organisational governance and technical attacks, with versions and counts, and links to one diagram per framework.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
@@ -18,7 +18,7 @@
 .pin i{width:2px;background:var(--line);display:block}
 .pin span{font-size:14px;font-weight:600;line-height:1.2;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
 .pin:hover span,.pin:focus-visible span{border-color:var(--accent);color:var(--accent)}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
 .card{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow)}
 .card:hover{border-color:var(--accent)}
 .card .k{font-size:13px;color:var(--muted)}
@@ -34,18 +34,19 @@
 </head>
 <body>
 <header class="top"><div class="wrap"><a class="brand" href="index.html"><i></i>AI security frameworks</a>
-<nav class="nav" aria-label="Frameworks"><a href="owasp.html">OWASP Top 10s</a><a href="nist-ai-rmf.html">NIST AI RMF</a><a href="nist-ai-600-1.html">NIST AI 600-1</a><a href="iso-42001.html">ISO/IEC 42001</a><a href="mitre-atlas.html">MITRE ATLAS</a></nav></div></header>
+<nav class="nav" aria-label="Frameworks"><a href="owasp.html">OWASP Top 10s</a><a href="nist-ai-rmf.html">NIST AI RMF</a><a href="nist-ai-600-1.html">NIST AI 600-1</a><a href="iso-42001.html">ISO/IEC 42001</a><a href="mitre-atlas.html">MITRE ATLAS</a><a href="maestro.html">CSA MAESTRO</a></nav></div></header>
 
 <section class="band hero"><div class="wrap" style="display:block">
-<h1>Five AI security frameworks, one diagram each</h1>
-<p class="lede">They answer different questions. ISO/IEC 42001 and NIST AI RMF say how an organisation should run AI risk. NIST AI 600-1 applies that to generative AI. OWASP names the risks a builder must design against. MITRE ATLAS lists what attackers actually do. Each page fits the whole framework into one interactive diagram.</p>
+<h1>Six AI security frameworks, one diagram each</h1>
+<p class="lede">They answer different questions. ISO/IEC 42001 and NIST AI RMF say how an organisation should run AI risk. NIST AI 600-1 applies that to generative AI. OWASP names the risks a builder must design against. MITRE ATLAS lists what attackers actually do, and CSA MAESTRO threat-models an agent system layer by layer. Each page fits the whole framework into one interactive diagram.</p>
 <div class="spec">
 <div class="pins">
 <a class="pin" href="iso-42001.html" style="left:8%;top:0"><span>ISO/IEC 42001</span><i style="height:116px"></i></a>
 <a class="pin" href="nist-ai-rmf.html" style="left:27%;top:70px"><span>NIST AI RMF</span><i style="height:46px"></i></a>
 <a class="pin" href="nist-ai-600-1.html" style="left:46%;top:0"><span>NIST AI 600-1</span><i style="height:116px"></i></a>
-<a class="pin" href="owasp.html" style="left:70%;top:70px"><span>OWASP Top 10s</span><i style="height:46px"></i></a>
-<a class="pin" href="mitre-atlas.html" style="left:91%;top:0"><span>MITRE ATLAS</span><i style="height:116px"></i></a>
+<a class="pin" href="owasp.html" style="left:66%;top:70px"><span>OWASP Top 10s</span><i style="height:46px"></i></a>
+<a class="pin" href="maestro.html" style="left:84%;top:70px"><span>CSA MAESTRO</span><i style="height:46px"></i></a>
+<a class="pin" href="mitre-atlas.html" style="left:94%;top:0"><span>MITRE ATLAS</span><i style="height:116px"></i></a>
 </div>
 <div class="axis"></div>
 <div class="ends"><div><b>Organisational governance</b>policies, roles, assurance</div><div style="text-align:right"><b>Technical attacks</b>threats, techniques, tests</div></div>
@@ -59,6 +60,7 @@
 <a class="card" href="nist-ai-600-1.html"><span class="k">Profile for generative AI</span><h2>NIST AI 600-1 Generative AI Profile</h2><p>Twelve risks that generative AI creates or worsens, and suggested actions filed under the AI RMF subcategories.</p><div class="n"><div><b>12</b><span>risks</span></div><div><b>212</b><span>actions</span></div></div><span class="go">Open the heat map</span></a>
 <a class="card" href="iso-42001.html"><span class="k">Certifiable management system</span><h2>ISO/IEC 42001:2023</h2><p>Requirements for an AI management system in Plan-Do-Check-Act form, plus Annex A controls chosen through risk treatment.</p><div class="n"><div><b>7</b><span>clauses</span></div><div><b>38</b><span>controls</span></div></div><span class="go">Open the map</span></a>
 <a class="card" href="mitre-atlas.html"><span class="k">Adversary knowledge base</span><h2>MITRE ATLAS</h2><p>Tactics and techniques used against AI systems, drawn from real incidents and research, with mitigations and case studies.</p><div class="n"><div><b>16</b><span>tactics</span></div><div><b>235</b><span>techniques incl. subs</span></div></div><span class="go">Open the matrix</span></a>
+<a class="card" href="maestro.html"><span class="k">Threat modeling for agents</span><h2>CSA MAESTRO</h2><p>Seven layers of an agent system, from foundation model to agent ecosystem, with the threats in each and the ones that cross layers.</p><div class="n"><div><b>7</b><span>layers</span></div><div><b>55</b><span>threats</span></div></div><span class="go">Open the layers</span></a>
 </div>
 </div></main>
 

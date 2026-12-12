@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSA MAESTRO layers</title>
+<meta name="claude:search" content="Interactive diagram of CSA MAESTRO, the threat modeling framework for agentic AI: seven layers from foundation models to the agent ecosystem, with security and compliance as a vertical layer, 50 layer threats, 5 cross-layer threats and the six-step process. Click a layer or threat to read it, or search. Part of a set of AI security framework infographics.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.steps{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;flex:1 1 140px;background:var(--panel);border-radius:10px;padding:8px 12px;font-size:14px;font-weight:500;line-height:1.3}
+.steps li::before{content:counter(s);display:block;font-size:13px;color:var(--accent);font-weight:600}
+.stack{display:grid;grid-template-columns:minmax(0,1fr) 190px;gap:8px}
+.layers{display:grid;gap:8px}
+.ly{background:var(--panel);border-radius:12px;padding:10px 12px;display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px;align-items:start}
+.ly>button,.v>button{all:unset;min-width:0;cursor:pointer;display:block}
+.ly>button b,.v>button b{display:block;font-size:13px;color:var(--accent);font-weight:600}
+.ly>button span,.v>button span{font-weight:600;font-size:15px;line-height:1.25}
+.ly>button:hover span,.v>button:hover span{color:var(--accent)}
+.ly.sel,.v.sel{outline:2px solid var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.th{all:unset;min-width:0;box-sizing:border-box;cursor:pointer;font-size:13px;line-height:1.25;padding:6px 9px;border-radius:7px;background:var(--bg);border:1px solid var(--line)}
+.th:hover{border-color:var(--muted)}.th:focus-visible{outline:2px solid var(--accent)}
+.th.sel{border-color:var(--accent);background:var(--accent-soft)}
+.th.hit{border-color:var(--accent)}
+.v{background:var(--bg);border:2px solid var(--accent);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:6px}
+.v .chips{flex-direction:column}
+.cross{margin-top:14px;background:var(--ink);color:var(--bg);border-radius:12px;padding:12px 14px}
+.cross p{font-size:14px;font-weight:600;margin-bottom:8px}
+.cross .th{background:transparent;color:var(--bg);border-color:color-mix(in srgb,var(--bg) 35%,transparent)}
+.cross .th.sel{background:var(--accent);border-color:var(--accent)}
+@media(max-width:760px){.stack{grid-template-columns:minmax(0,1fr)}.ly{grid-template-columns:minmax(0,1fr)}.v .chips{flex-direction:row}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="index.html"><i></i>AI security frameworks</a>
+<nav class="nav" aria-label="Frameworks"><a href="owasp.html">OWASP Top 10s</a><a href="nist-ai-rmf.html">NIST AI RMF</a><a href="nist-ai-600-1.html">NIST AI 600-1</a><a href="iso-42001.html">ISO/IEC 42001</a><a href="mitre-atlas.html">MITRE ATLAS</a><a href="maestro.html" aria-current="page">CSA MAESTRO</a></nav></div></header>
+
+<section class="band hero"><div class="wrap">
+<div>
+<h1>Threat-model an agent layer by layer, then look between the layers</h1>
+<p class="lede">MAESTRO (Multi-Agent Environment, Security, Threat, Risk and Outcome) is the Cloud Security Alliance's threat modeling framework for agentic AI. It splits an agent system into seven layers, lists the threats in each, and asks how a weakness in one layer travels to another.</p>
+<p class="note"><b>Version 2 is coming.</b> CSA published MAESTRO on 6 Feb 2025 and expects v2 in mid-January 2027. This page shows the published version.</p>
+</div>
+<div class="facts">
+<div><b>7</b><span>layers</span></div>
+<div><b>50</b><span>layer threats</span></div>
+<div><b>5</b><span>cross-layer threats</span></div>
+<div><b>6</b><span>process steps</span></div>
+</div>
+</div></section>
+
+<main class="band"><div class="wrap stage">
+<div>
+<ol class="steps" id="steps"></ol>
+<div class="tools"><input id="q" class="search" type="search" placeholder="Search threats, e.g. poisoning, registry" aria-label="Search threats"></div>
+<div class="stack"><div class="layers" id="layers"></div><div class="v" id="v6"></div></div>
+<div class="cross" id="cross"></div>
+</div>
+<aside class="panel" id="panel" aria-live="polite"></aside>
+</div></main>
+
+<footer class="band foot"><div class="wrap">
+Sources, checked 12 Dec 2026:
+<ul>
+<li><a href="https://cloudsecurityalliance.org/blog/2025/02/06/agentic-ai-threat-modeling-framework-maestro">CSA, Agentic AI Threat Modeling Framework: MAESTRO (6 Feb 2025)</a></li>
+<li><a href="https://cloudsecurityalliance.org/blog/2026/12/09/maestro-is-now-the-de-facto-industry-standard-for-agentic-ai-threat-modeling">CSA blog, 9 Dec 2026</a>, on adoption and the planned v2</li>
+</ul>
+Threat names follow CSA's lists; the one-line descriptions are in our own words.
+</div></footer>
+
+<script src="data/maestro.js"></script>
+<script src="assets/common.js"></script>
+<script>
+{
+const {esc, $, $$} = U;
+const D = MAESTRO, IT = {};
+D.layers.forEach(l => { IT['L' + l.n] = {k:'layer', id:'L' + l.n, l}; l.threats.forEach((t, i) => IT[`L${l.n}-${i + 1}`] = {k:'threat', id:`L${l.n}-${i + 1}`, t, l}); });
+D.cross.forEach((t, i) => IT['X' + (i + 1)] = {k:'cross', id:'X' + (i + 1), t});
+$('#steps').innerHTML = D.process.map(s => `<li>${esc(s)}</li>`).join('');
+const chips = l => `<div class="chips">${l.threats.map((t, i) => `<button class="th fade" data-id="L${l.n}-${i + 1}">${esc(t.n)}</button>`).join('')}</div>`;
+const head = l => `<button data-id="L${l.n}"><b>Layer ${l.n} · ${l.threats.length}</b><span>${esc(l.name)}</span></button>`;
+$('#layers').innerHTML = D.layers.filter(l => l.n !== 6).map(l => `<div class="ly" data-l="L${l.n}">${head(l)}${chips(l)}</div>`).join('');
+const v = D.layers.find(l => l.n === 6);
+$('#v6').dataset.l = 'L6'; $('#v6').innerHTML = head(v) + chips(v);
+$('#cross').innerHTML = `<p>Cross-layer threats: a weakness in one layer reaches another</p><div class="chips">${D.cross.map((t, i) => `<button class="th fade" data-id="X${i + 1}">${esc(t.n)}</button>`).join('')}</div>`;
+let q = '';
+const links = ids => `<div class="links">${ids.map(i => `<button data-go="${i}">${esc(IT[i].t ? IT[i].t.n : IT[i].l.name)}</button>`).join('')}</div>`;
+function show(id) {
+  const x = IT[id], P = $('#panel');
+  $$('.th').forEach(b => { const t = IT[b.dataset.id].t, hit = q && (t.n + ' ' + t.d).toLowerCase().includes(q); b.classList.toggle('sel', b.dataset.id === id); b.classList.toggle('hit', !!hit); b.classList.toggle('dim', !!q && !hit); });
+  $$('[data-l]').forEach(d => d.classList.toggle('sel', d.dataset.l === id));
+  if (q) {
+    const hits = Object.values(IT).filter(y => y.t && (y.t.n + ' ' + y.t.d).toLowerCase().includes(q));
+    P.innerHTML = `<p class="kicker">Search</p><h2>${hits.length} threat${hits.length === 1 ? '' : 's'}</h2>${hits.length ? links(hits.map(h => h.id)) : '<p class="muted">Nothing matches.</p>'}`;
+    return;
+  }
+  if (!x) {
+    P.innerHTML = `<p class="kicker">How to read this</p><h2>Seven layers, one vertical</h2><p class="muted">Layers 1 to 7 run from the model up to the ecosystem of agents. Layer 6, security and compliance, cuts across all of them. The dark band holds threats that move between layers.</p>
+    <h3>Key principles</h3><ul class="muted"><li>Extend STRIDE-style categories with AI-specific threats</li><li>Focus on multi-agent systems and their environment</li><li>Model each layer, then the links between them</li><li>Rank by risk; monitor and adapt continuously</li></ul>
+    <h3>Mitigations</h3>${Object.entries(D.mitigations).map(([k, a]) => `<p class="muted"><b>${esc(k)}:</b> ${a.map(esc).join(', ')}</p>`).join('')}`;
+    return;
+  }
+  if (x.k === 'layer') P.innerHTML = `<p class="kicker">Layer ${x.l.n}${x.l.n === 6 ? ', vertical' : ''}</p><h2>${esc(x.l.name)}</h2><p>${esc(x.l.desc)}</p><h3>${x.l.threats.length} threats</h3>${links(x.l.threats.map((t, i) => `L${x.l.n}-${i + 1}`))}`;
+  else if (x.k === 'threat') P.innerHTML = `<p class="kicker">Layer ${x.l.n} threat</p><h2>${esc(x.t.n)}</h2><p>${esc(x.t.d)}</p><h3>Layer</h3>${links(['L' + x.l.n])}<p class="muted" style="margin-top:12px">${esc(x.l.desc)}</p>`;
+  else P.innerHTML = `<p class="kicker">Cross-layer threat</p><h2>${esc(x.t.n)}</h2><p>${esc(x.t.d)}</p><p class="muted">Step 3 of the process looks for these after each layer has been modelled on its own.</p>`;
+}
+$('#q').addEventListener('input', e => { q = e.target.value.trim().toLowerCase(); show(location.hash.slice(1)); });
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-id],[data-go]'); if (!t) return;
+  q = ''; $('#q').value = '';
+  U.pick(t.dataset.id || t.dataset.go); U.reveal($('#panel'));
+});
+U.route(show);
+}
+</script>
+</body>
+</html>

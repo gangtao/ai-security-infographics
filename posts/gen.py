@@ -4,7 +4,7 @@ import os
 S = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data') + '/'
 def load(f, p):
     s = open(S + f).read(); return json.loads(s[len(p):s.rindex(';')])
-ATL = load('atlas.js', 'window.ATLAS='); RMF = load('rmf.js', 'window.RMF='); GAI = load('genai.js', 'window.GENAI=')
+ATL = load('atlas.js', 'window.ATLAS='); MAE = load('maestro.js', 'window.MAESTRO='); RMF = load('rmf.js', 'window.RMF='); GAI = load('genai.js', 'window.GENAI=')
 e = html.escape
 OUT = os.path.dirname(os.path.abspath(__file__)) + '/'
 
@@ -207,4 +207,25 @@ def atlas():
          'Most of the playbook is <em>already used</em> in the wild.', f'{mat["Realized"]} of {len(top)} techniques are rated Realized: seen in real attacks.',
          f'Source: MITRE ATLAS data release {ATL["version"]} (atlas.mitre.org).', css)
 
-for f in (owasp, rmf, genai, iso, atlas): f()
+# ---------- CSA MAESTRO ----------
+def maestro():
+    L = {l['n']: l for l in MAE['layers']}
+    chip = lambda t: f'<span class="ch">{e(t["n"])}</span>'
+    rows = ''.join(f'<div class="ly"><div class="lh"><b>L{n}</b>{e(L[n]["name"])}<i>{len(L[n]["threats"])}</i></div><div class="cs">{"".join(chip(t) for t in L[n]["threats"])}</div></div>' for n in (7, 5, 4, 3, 2, 1))
+    v = L[6]
+    body = f"""<div class="pr">{''.join(f'<span><b>{i + 1}</b>{e(p)}</span>' for i, p in enumerate(MAE['process']))}</div>
+<div class="st"><div class="ls">{rows}</div><div class="v"><div class="lh"><b>L6</b>{e(v['name'])}<i>{len(v['threats'])}</i></div><p class="vs">vertical: cuts across every layer</p><div class="cs col">{''.join(chip(t) for t in v['threats'])}</div></div></div>
+<div class="x"><p class="cap p">Cross-layer threats</p><div class="cs">{''.join(chip(t) for t in MAE['cross'])}</div></div>"""
+    css = """.pr{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:14px}.pr span{font-size:14px;font-weight:600;line-height:1.2;background:#ededed;border-radius:5px;padding:7px 9px}.pr b{display:block;color:#d53f8c;font-size:14px}
+.st{display:grid;grid-template-columns:1fr 230px;gap:8px}.ls{display:grid;gap:7px}
+.ly{background:#fff;border:2px solid #dedcdf;border-radius:5px;padding:8px 10px}
+.lh{font-size:18px;font-weight:800;display:flex;align-items:baseline;gap:8px;margin-bottom:6px;line-height:1.15}.lh b{color:#d53f8c}.lh i{margin-left:auto;font-style:normal;font-size:14px;color:#8a878c;font-weight:600}
+.cs{display:flex;flex-wrap:wrap;gap:4px}.cs.col{flex-direction:column}
+.ch{font-size:13px;font-weight:500;line-height:1.2;padding:4px 8px;border-radius:4px;background:#f3f2f3;border:1px solid #e2e0e3}
+.v{background:#fff;border:3px solid #d53f8c;border-radius:6px;padding:10px}.vs{font-size:13px;color:#6b6870;margin:-2px 0 8px}
+.x{margin-top:8px;background:#fff;border:3px solid #d53f8c;border-radius:6px;padding:9px 10px}.x .cs{margin-top:6px}.x .ch{background:#fbe3ef;border-color:#f0bcd6;font-weight:600}"""
+    page('6-csa-maestro', 'AI security frameworks · CSA MAESTRO · Dec 2026', 'CSA MAESTRO: threat-model agents', 'in seven layers.', body,
+         'Agent attacks <em>cross layers</em>; your threat model must too.', 'A poisoned record (L2) steers the agent (L3) into an action in the ecosystem (L7).',
+         'Source: Cloud Security Alliance, MAESTRO (Feb 2025); v2 expected Jan 2027.', css)
+
+for f in (owasp, rmf, genai, iso, atlas, maestro): f()

@@ -1,6 +1,6 @@
 # AI security frameworks, one diagram each
 
-Five interactive infographics, styled after the Timeplus site (Inter, ink #19171D, pink #D53F8C), each fitting a whole framework into one diagram:
+Six interactive infographics, styled after the Timeplus site (Inter, ink #19171D, pink #D53F8C), each fitting a whole framework into one diagram:
 
 | Page | Framework | Version shown | Diagram |
 |---|---|---|---|
@@ -9,6 +9,7 @@ Five interactive infographics, styled after the Timeplus site (Inter, ink #19171
 | `nist-ai-600-1.html` | NIST AI 600-1 Generative AI Profile | Jul 2024 | heat map of 12 risks × 19 RMF categories, 212 actions |
 | `iso-42001.html` | ISO/IEC 42001 | 2023, edition 1 | PDCA clauses 4–10, 38 Annex A controls, Annex C |
 | `mitre-atlas.html` | MITRE ATLAS | data release 2026.11 | full tactic × technique matrix |
+| `maestro.html` | CSA MAESTRO (agentic AI threat modeling) | Feb 2025 (v2 expected Jan 2027) | 7 layers, 50 layer threats, 5 cross-layer threats, 6-step process |
 
 Plain static files: open `index.html`, or serve the folder with any static host (GitHub Pages works as is). No build step.
 
@@ -16,6 +17,7 @@ Plain static files: open `index.html`, or serve the folder with any static host 
 
 - `data/atlas.js` is generated from `mitre-atlas/atlas-data` `dist/v6/ATLAS-2026.11.yaml` (Apache-2.0).
 - `data/rmf.js` holds the AI RMF 1.0 core text (US Government work).
+- `data/maestro.js` holds the MAESTRO layers and threat names from CSA's framework post, with one-line descriptions in our own words.
 - `data/genai.js` holds the NIST AI 600-1 risks and suggested actions (US Government work), parsed from IBM AI Atlas Nexus and checked against the CSA standards dataset.
 - OWASP and ISO content is summarised in our own words inside the pages. ISO/IEC 42001 text is copyrighted by ISO; only clause and control numbers and titles are used.
 
@@ -24,3 +26,19 @@ Versions checked 12 Dec 2026.
 ## Post images
 
 `posts/` holds one 1080×1350 social image per framework (PNG at 2x), with the HTML each is rendered from. To change one, edit `posts/gen.py`, then run `python3 posts/gen.py && sh posts/render.sh` (needs Google Chrome).
+
+## Other frameworks, for later
+
+Not built yet. Versions not re-checked; confirm before adding one.
+
+| Framework | Kind | What it covers |
+|---|---|---|
+| EU AI Act | Regulation | Risk tiers (prohibited, high-risk, transparency, general-purpose AI models) with obligations phased in over several years |
+| UK AI Cyber Security Code of Practice / ETSI EN 304 223 | Baseline standard | 13 security principles across the AI life cycle |
+| CSA AI Controls Matrix (AICM) | Control framework | About 240 controls, mapped to ISO/IEC 42001, NIST AI RMF and the EU AI Act |
+| Google Secure AI Framework (SAIF) | Control framework | Risk map and controls for building and running AI systems |
+| Databricks AI Security Framework (DASF) | Control framework | Risks and controls per component of a data and AI platform |
+| NIST AI 100-2 | Threat taxonomy | Adversarial machine learning attacks (evasion, poisoning, privacy, misuse), including attacks on generative AI |
+| OWASP AI Exchange / AIVSS | Knowledge base, scoring | OWASP's AI security knowledge base and a vulnerability scoring system for AI and agents |
+| NIST Cyber AI Profile | Profile | Applies NIST CSF 2.0 to AI (draft) |
+| ISO/IEC 23894 and ISO/IEC 42005 | Guidance standards | AI risk management guidance and AI system impact assessment, companions to ISO/IEC 42001 |
