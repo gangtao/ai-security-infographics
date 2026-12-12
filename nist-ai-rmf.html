@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NIST AI RMF core</title>
+<meta name="claude:search" content="Interactive wheel of the NIST AI Risk Management Framework 1.0 (NIST AI 100-1) core: the four functions Govern, Map, Measure and Manage, their 19 categories and 72 subcategories. Click any ring segment to read its text, search the outcomes, and jump to the Generative AI Profile actions for each subcategory. Part of a five-page set on AI security frameworks.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.wheel{width:100%;max-width:760px;margin:0 auto;display:block;aspect-ratio:1}
+.wheel path{cursor:pointer;stroke:var(--bg);stroke-width:1.5}
+.wheel path:hover{opacity:.85}
+.wheel text{pointer-events:none;font-size:12px;fill:var(--ink)}
+.wheel .fn text,.wheel text.fn{font-size:15px;font-weight:600;fill:var(--bg)}
+.wheel text.cat{font-size:12px;font-weight:600}
+.wheel text.sub{font-size:10.5px;fill:var(--muted)}
+.wheel .sel{stroke:var(--ink);stroke-width:2.5}
+.wheel .dim{opacity:.18}
+.wheel .center{fill:var(--tint);stroke:var(--line)}
+.trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:20px}
+.trust div{background:var(--panel);border-radius:10px;padding:10px 12px;font-size:14px}
+.trust b{display:block;font-weight:600;font-size:14px}
+.trust span{color:var(--muted);font-size:13px}
+.trust .base{grid-column:1/-1;background:var(--accent-soft)}
+.plist{list-style:none;padding:0!important}
+.plist li{margin:0 0 8px!important}
+.plist button{width:100%;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 12px;cursor:pointer;font-size:14px;line-height:1.4}
+.plist button:hover{border-color:var(--accent)}
+.plist button b{display:block;font-size:13px;color:var(--muted);font-weight:600}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="index.html"><i></i>AI security frameworks</a>
+<nav class="nav" aria-label="Frameworks"><a href="owasp.html">OWASP Top 10s</a><a href="nist-ai-rmf.html" aria-current="page">NIST AI RMF</a><a href="nist-ai-600-1.html">NIST AI 600-1</a><a href="iso-42001.html">ISO/IEC 42001</a><a href="mitre-atlas.html">MITRE ATLAS</a></nav></div></header>
+
+<section class="band hero"><div class="wrap">
+<div>
+<h1>Govern sits under everything; Map, Measure and Manage turn around it</h1>
+<p class="lede">The NIST AI Risk Management Framework (AI 100-1) is a voluntary, outcome-based framework. Its core is four functions, 19 categories and 72 subcategories. The wheel shows all of them, sized by number of outcomes.</p>
+<p class="note"><b>Draft 2.0 out for comment.</b> On 9 Dec 2026 NIST released the initial public draft of SP 2400-101, renamed the Super Intelligence RMF 2.0. It keeps the four functions and all 72 subcategory IDs but rewrites most of the wording, and adds an eighth trustworthiness characteristic. Comments close 8 Feb 2027. This page shows AI RMF 1.0, the version in force.</p>
+</div>
+<div class="facts">
+<div><b>4</b><span>functions</span></div>
+<div><b>19</b><span>categories</span></div>
+<div><b>72</b><span>subcategories</span></div>
+<div><b>1.0</b><span>January 2023</span></div>
+</div>
+</div></section>
+
+<main class="band"><div class="wrap stage">
+<div>
+<div class="tools">
+<input id="q" class="search" type="search" placeholder="Search outcomes, e.g. third-party, incident, privacy" aria-label="Search subcategories">
+<div class="legend" id="legend"></div>
+</div>
+<svg class="wheel" id="wheel" viewBox="-400 -400 800 800" role="img" aria-label="AI RMF core wheel"></svg>
+<h2 style="margin-top:28px">Seven characteristics of trustworthy AI</h2>
+<div class="trust">
+<div class="base"><b>Valid and reliable</b><span>The base the others stand on: the system does what it is meant to, consistently.</span></div>
+<div><b>Safe</b><span>Does not endanger life, health, property or the environment.</span></div>
+<div><b>Secure and resilient</b><span>Withstands attacks and unexpected change, and recovers.</span></div>
+<div><b>Explainable and interpretable</b><span>How it works and why it gave an output can be understood.</span></div>
+<div><b>Privacy-enhanced</b><span>Protects autonomy, identity and dignity through data practices.</span></div>
+<div><b>Fair, with harmful bias managed</b><span>Addresses systemic, computational and human bias.</span></div>
+<div><b>Accountable and transparent</b><span>Spans the others: information about the system is available to those who need it.</span></div>
+</div>
+</div>
+<aside class="panel" id="panel" aria-live="polite"></aside>
+</div></main>
+
+<footer class="band foot"><div class="wrap">
+Sources, checked 12 Dec 2026:
+<ul>
+<li><a href="https://www.nist.gov/itl/ai-risk-management-framework">NIST AI RMF 1.0, NIST AI 100-1 (Jan 2023)</a>. Category and subcategory text is NIST's, from the core tables.</li>
+<li><a href="https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.2400-101.ipd.pdf">SI RMF 2.0 initial public draft, SP 2400-101 ipd (9 Dec 2026)</a>, as summarised by <a href="https://labs.cloudsecurityalliance.org/research/csa-research-note-nist-si-rmf-2-0-draft-20261211-csa-styled/">CSA</a></li>
+</ul>
+</div></footer>
+
+<script src="data/rmf.js"></script>
+<script src="data/genai.js"></script>
+<script src="assets/common.js"></script>
+<script>
+{
+const {esc, $, $$} = U;
+const FN = [
+ {id:'GV', n:'Govern', c:'var(--purple)', soft:'var(--purple-soft)', d:'A culture of risk management is cultivated and present. Govern is cross-cutting: it sets the policies, roles, accountability and risk tolerance that the other three functions rely on, across the whole AI lifecycle.'},
+ {id:'MP', n:'Map', c:'var(--blue)', soft:'var(--blue-soft)', d:'Context is recognised and risks related to that context are identified: intended purpose, users, benefits, costs, and the impacts on people and organisations.'},
+ {id:'MS', n:'Measure', c:'var(--teal)', soft:'var(--teal-soft)', d:'Identified risks are assessed, analysed or tracked, with quantitative and qualitative methods, testing, evaluation, verification and validation (TEVV).'},
+ {id:'MG', n:'Manage', c:'var(--accent)', soft:'var(--accent-soft)', d:'Risks are prioritised and acted on based on projected impact: treat, transfer, avoid or accept them, respond to incidents, and monitor after deployment.'}
+];
+const F = Object.fromEntries(FN.map(f => [f.id, f]));
+const cats = RMF.categories, subs = RMF.subcategories;
+const C = Object.fromEntries(cats.map(c => [c.id, c])), S = Object.fromEntries(subs.map(s => [s.id, s]));
+const actN = {}; GENAI.actions.forEach(a => actN[a.sub] = (actN[a.sub] || 0) + 1);
+$('#legend').innerHTML = FN.map(f => `<span><i class="dot" style="background:${f.c}"></i>${f.n} ${subs.filter(s => s.id.startsWith(f.id)).length}</span>`).join('');
+
+// geometry: one slot per subcategory, a gap between functions
+const gap = 0.05, total = subs.length, TAU = Math.PI * 2;
+const per = (TAU - gap * 4) / total;
+let a = -Math.PI / 2, pos = {};
+FN.forEach(f => {
+  const fs = a;
+  cats.filter(c => c.fn === f.id).forEach(c => {
+    const cs = a;
+    subs.filter(s => s.cat === c.id).forEach(s => { pos[s.id] = [a, a + per]; a += per; });
+    pos[c.id] = [cs, a];
+  });
+  pos[f.id] = [fs, a]; a += gap;
+});
+const R = {fn: [80, 150], cat: [152, 250], sub: [252, 340]};
+const P = (r, t) => [r * Math.cos(t), r * Math.sin(t)];
+function arc([r0, r1], [t0, t1]) {
+  const L = t1 - t0 > Math.PI ? 1 : 0, [a, b] = P(r1, t0), [c, d] = P(r1, t1), [e, f] = P(r0, t1), [g, h] = P(r0, t0);
+  return `M${a},${b}A${r1},${r1} 0 ${L} 1 ${c},${d}L${e},${f}A${r0},${r0} 0 ${L} 0 ${g},${h}Z`;
+}
+function label([r0, r1], [t0, t1], txt, cls, radial) {
+  const t = (t0 + t1) / 2, r = (r0 + r1) / 2, [x, y] = P(r, t);
+  let deg = t * 180 / Math.PI;
+  if (radial) { if (Math.cos(t) < 0) deg += 180; }
+  else { deg += 90; if (Math.sin(t) > 0) deg += 180; }
+  return `<text class="${cls}" x="${x}" y="${y}" text-anchor="middle" dominant-baseline="central" transform="rotate(${deg} ${x} ${y})">${esc(txt)}</text>`;
+}
+const fnOf = id => F[id.slice(0, 2)];
+let out = '<circle class="center" r="78"/><text x="0" y="-8" text-anchor="middle" style="font-size:20px;font-weight:600">AI RMF</text><text x="0" y="16" text-anchor="middle" class="sub" style="font-size:13px">core 1.0</text>';
+FN.forEach(f => { out += `<path data-id="${f.id}" d="${arc(R.fn, pos[f.id])}" fill="${f.c}"/>` + label(R.fn, pos[f.id], f.n, 'fn', false); });
+cats.forEach(c => { const f = fnOf(c.id); out += `<path data-id="${c.id}" d="${arc(R.cat, pos[c.id])}" fill="${f.soft}"/>` + label(R.cat, pos[c.id], c.id.replace('-', ' '), 'cat', true); });
+subs.forEach(s => { const f = fnOf(s.id); out += `<path data-id="${s.id}" d="${arc(R.sub, pos[s.id])}" fill="${f.soft}" style="opacity:.75"/>` + label(R.sub, pos[s.id], s.id.slice(3), 'sub', true); });
+$('#wheel').innerHTML = out + '<title>AI RMF core</title>';
+$$('#wheel path').forEach(p => p.insertAdjacentHTML('beforeend', `<title>${esc(p.dataset.id.replace('-', ' ') + ': ' + (S[p.dataset.id]?.text || C[p.dataset.id]?.text || F[p.dataset.id]?.n))}</title>`));
+
+const name = id => id.replace('GV', 'Govern').replace('MP', 'Map').replace('MS', 'Measure').replace('MG', 'Manage').replace('-', ' ');
+const btn = (id, txt) => `<li><button data-go="${id}"><b>${esc(name(id))}</b>${esc(txt)}</button></li>`;
+let q = '';
+function mark(ids) { $$('#wheel path').forEach(p => p.classList.toggle('dim', !!ids && !ids.has(p.dataset.id))); }
+function show(id) {
+  const Pn = $('#panel');
+  $$('#wheel path').forEach(p => p.classList.toggle('sel', p.dataset.id === id));
+  if (q) return search();
+  mark(null);
+  if (F[id]) {
+    const f = F[id], cs = cats.filter(c => c.fn === id);
+    Pn.innerHTML = `<p class="kicker">Function</p><h2>${f.n}</h2><p>${esc(f.d)}</p><h3>${cs.length} categories, ${subs.filter(s => s.id.startsWith(id)).length} subcategories</h3><ul class="plist">${cs.map(c => btn(c.id, c.text)).join('')}</ul>`;
+  } else if (C[id]) {
+    const c = C[id], ss = subs.filter(s => s.cat === id);
+    Pn.innerHTML = `<p class="kicker">${fnOf(id).n} category</p><h2>${esc(name(id))}</h2><p>${esc(c.text)}</p><h3>${ss.length} subcategories</h3><ul class="plist">${ss.map(s => btn(s.id, s.text)).join('')}</ul>`;
+  } else if (S[id]) {
+    const s = S[id], n = actN[id] || 0;
+    Pn.innerHTML = `<p class="kicker">${fnOf(id).n} subcategory</p><h2>${esc(name(id))}</h2><p>${esc(s.text)}</p>
+    <h3>Part of</h3><ul class="plist">${btn(s.cat, C[s.cat].text)}</ul>
+    <h3>Generative AI Profile</h3><p class="muted">${n ? `NIST AI 600-1 suggests ${n} action${n > 1 ? 's' : ''} for this outcome. <a href="nist-ai-600-1.html#${U.key(id)}">See them</a>` : 'NIST AI 600-1 has no suggested actions for this outcome.'}</p>`;
+  } else {
+    Pn.innerHTML = `<p class="kicker">How to read this</p><h2>Inner ring to outer ring</h2><p class="muted">Inner ring: the four functions. Middle: their 19 categories. Outer: the 72 subcategories, the outcomes an organisation aims for. Click any segment.</p>
+    <h3>Functions</h3><ul class="plist">${FN.map(f => `<li><button data-go="${f.id}"><b>${f.n}</b>${esc(f.d.split('.')[0])}.</button></li>`).join('')}</ul>
+    <p class="muted">Govern applies across the lifecycle. The others usually start with Map, then Measure, then Manage, and repeat.</p>`;
+  }
+}
+function search() {
+  const hit = subs.filter(s => s.text.toLowerCase().includes(q) || C[s.cat].text.toLowerCase().includes(q));
+  const ids = new Set(hit.flatMap(s => [s.id, s.cat, s.id.slice(0, 2)]));
+  mark(ids);
+  $('#panel').innerHTML = `<p class="kicker">Search</p><h2>${hit.length} matching outcome${hit.length === 1 ? '' : 's'}</h2><ul class="plist">${hit.map(s => `<li><button data-go="${s.id}"><b>${esc(name(s.id))}</b>${U.hl(s.text, q)}</button></li>`).join('') || '<li class="muted">Nothing matches. Try a shorter word.</li>'}</ul>`;
+}
+$('#q').addEventListener('input', e => { q = e.target.value.trim().toLowerCase(); q ? search() : show(location.hash.slice(1)); });
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-id],[data-go]'); if (!t) return;
+  q = ''; $('#q').value = '';
+  U.pick(t.dataset.id || t.dataset.go); U.reveal($('#panel'));
+});
+U.known(subs.map(s => s.id));
+U.route(show);
+}
+</script>
+</body>
+</html>

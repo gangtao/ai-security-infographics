@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI security frameworks</title>
+<meta name="claude:search" content="Hub page for five interactive infographics on AI security frameworks: OWASP Top 10 for LLM and Agentic Applications, NIST AI RMF, NIST AI 600-1 Generative AI Profile, ISO/IEC 42001 and MITRE ATLAS. A spectrum places each framework between organisational governance and technical attacks, with versions and counts, and links to one diagram per framework.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.spec{position:relative;margin:34px 0 10px;padding:0 0 8px}
+.axis{height:4px;border-radius:2px;background:var(--ink)}
+.ends{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);margin-top:8px}
+.ends b{color:var(--ink);font-weight:600;display:block}
+.pins{position:relative;height:150px}
+.pin{position:absolute;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;text-decoration:none;color:var(--ink);width:150px;text-align:center}
+.pin i{width:2px;background:var(--line);display:block}
+.pin span{font-size:14px;font-weight:600;line-height:1.2;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.pin:hover span,.pin:focus-visible span{border-color:var(--accent);color:var(--accent)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.card{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow)}
+.card:hover{border-color:var(--accent)}
+.card .k{font-size:13px;color:var(--muted)}
+.card h2{font-size:20px}
+.card p{font-size:15px;color:var(--muted);margin:0}
+.card .n{display:flex;gap:18px;margin-top:auto;padding-top:8px}
+.card .n div{display:flex;flex-direction:column}
+.card .n b{font-size:22px;font-weight:600;line-height:1.1}
+.card .n span{font-size:13px;color:var(--muted)}
+.card .go{color:var(--accent);font-weight:500;font-size:15px}
+@media(max-width:700px){.pins{display:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="index.html"><i></i>AI security frameworks</a>
+<nav class="nav" aria-label="Frameworks"><a href="owasp.html">OWASP Top 10s</a><a href="nist-ai-rmf.html">NIST AI RMF</a><a href="nist-ai-600-1.html">NIST AI 600-1</a><a href="iso-42001.html">ISO/IEC 42001</a><a href="mitre-atlas.html">MITRE ATLAS</a></nav></div></header>
+
+<section class="band hero"><div class="wrap" style="display:block">
+<h1>Five AI security frameworks, one diagram each</h1>
+<p class="lede">They answer different questions. ISO/IEC 42001 and NIST AI RMF say how an organisation should run AI risk. NIST AI 600-1 applies that to generative AI. OWASP names the risks a builder must design against. MITRE ATLAS lists what attackers actually do. Each page fits the whole framework into one interactive diagram.</p>
+<div class="spec">
+<div class="pins">
+<a class="pin" href="iso-42001.html" style="left:8%;top:0"><span>ISO/IEC 42001</span><i style="height:116px"></i></a>
+<a class="pin" href="nist-ai-rmf.html" style="left:27%;top:70px"><span>NIST AI RMF</span><i style="height:46px"></i></a>
+<a class="pin" href="nist-ai-600-1.html" style="left:46%;top:0"><span>NIST AI 600-1</span><i style="height:116px"></i></a>
+<a class="pin" href="owasp.html" style="left:70%;top:70px"><span>OWASP Top 10s</span><i style="height:46px"></i></a>
+<a class="pin" href="mitre-atlas.html" style="left:91%;top:0"><span>MITRE ATLAS</span><i style="height:116px"></i></a>
+</div>
+<div class="axis"></div>
+<div class="ends"><div><b>Organisational governance</b>policies, roles, assurance</div><div style="text-align:right"><b>Technical attacks</b>threats, techniques, tests</div></div>
+</div>
+</div></section>
+
+<main class="band"><div class="wrap">
+<div class="cards">
+<a class="card" href="owasp.html"><span class="k">Risk lists for builders</span><h2>OWASP Top 10 for LLM and Agentic Applications</h2><p>Two ranked lists: risks of apps built on LLMs, and risks of agents that plan, use tools and act. Lines show the shared root causes.</p><div class="n"><div><b>10 + 10</b><span>risks</span></div><div><b>2026</b><span>both lists</span></div></div><span class="go">Open the map</span></a>
+<a class="card" href="nist-ai-rmf.html"><span class="k">Risk management framework</span><h2>NIST AI RMF 1.0 (AI 100-1)</h2><p>Govern, Map, Measure, Manage: the voluntary US framework of outcomes for managing AI risk. A 2.0 draft opened for comment on 9 Dec 2026.</p><div class="n"><div><b>72</b><span>subcategories</span></div><div><b>19</b><span>categories</span></div></div><span class="go">Open the wheel</span></a>
+<a class="card" href="nist-ai-600-1.html"><span class="k">Profile for generative AI</span><h2>NIST AI 600-1 Generative AI Profile</h2><p>Twelve risks that generative AI creates or worsens, and suggested actions filed under the AI RMF subcategories.</p><div class="n"><div><b>12</b><span>risks</span></div><div><b>212</b><span>actions</span></div></div><span class="go">Open the heat map</span></a>
+<a class="card" href="iso-42001.html"><span class="k">Certifiable management system</span><h2>ISO/IEC 42001:2023</h2><p>Requirements for an AI management system in Plan-Do-Check-Act form, plus Annex A controls chosen through risk treatment.</p><div class="n"><div><b>7</b><span>clauses</span></div><div><b>38</b><span>controls</span></div></div><span class="go">Open the map</span></a>
+<a class="card" href="mitre-atlas.html"><span class="k">Adversary knowledge base</span><h2>MITRE ATLAS</h2><p>Tactics and techniques used against AI systems, drawn from real incidents and research, with mitigations and case studies.</p><div class="n"><div><b>16</b><span>tactics</span></div><div><b>235</b><span>techniques incl. subs</span></div></div><span class="go">Open the matrix</span></a>
+</div>
+</div></main>
+
+<footer class="band foot"><div class="wrap">Versions checked on 12 Dec 2026. Each page lists its sources. Summaries are in our own words where the source text is not public domain.</div></footer>
+</body>
+</html>

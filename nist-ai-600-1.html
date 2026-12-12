@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NIST AI 600-1 risks</title>
+<meta name="claude:search" content="Interactive heat map of the NIST AI 600-1 Generative AI Profile: its 12 generative AI risks against the 19 AI RMF categories, counting the 212 suggested actions in each cell. Click a risk, a category or a cell to read the definitions and actions, filter by AI actor task, or search the actions. Part of a five-page set on AI security frameworks.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<style>
+.heat{border-collapse:separate;border-spacing:3px;width:100%;min-width:860px}
+.heat th{font-weight:500;font-size:13px;color:var(--muted)}
+.heat thead th{padding:4px 0;text-align:center}
+.heat thead tr.fns th{font-size:13px;font-weight:600;color:var(--ink);text-align:left;padding:0 4px;border-bottom:2px solid}
+.heat thead tr.cats th button{all:unset;min-width:0;cursor:pointer;display:block;width:100%;text-align:center;padding:4px 0;border-radius:6px}
+.heat thead tr.cats th button:hover,.heat thead tr.cats th button:focus-visible{background:var(--panel)}
+.heat tbody th{text-align:left;padding:0}
+.heat tbody th button{all:unset;min-width:0;cursor:pointer;display:flex;flex-direction:column;gap:3px;padding:6px 10px 6px 0;width:100%;min-height:40px;box-sizing:border-box}
+.heat tbody th button span{font-size:14px;color:var(--ink);line-height:1.25}
+.heat tbody th button i{display:block;height:4px;border-radius:2px;background:var(--accent)}
+.heat tbody th button:hover span,.heat tbody th button:focus-visible span{color:var(--accent)}
+.heat td{padding:0}
+.heat td button{all:unset;box-sizing:border-box;min-width:0;display:flex;align-items:center;justify-content:center;width:100%;min-width:30px;height:40px;border-radius:6px;font-size:13px;font-weight:500;cursor:pointer}
+.heat td button:focus-visible{outline:2px solid var(--accent)}
+.heat td button.z{color:var(--faint);cursor:default}
+.heat td button.sel{outline:2px solid var(--ink);outline-offset:-2px}
+.heat td.tot{font-size:14px;font-weight:600;text-align:center;color:var(--ink);padding-left:6px}
+.heat .rowsel th button span{color:var(--accent);font-weight:600}
+.alist{list-style:none;padding:0!important}
+.alist li{border-top:1px solid var(--line);padding:10px 0!important;margin:0!important;font-size:14px}
+.alist .aid{font-weight:600;font-size:13px;color:var(--muted);margin-right:6px}
+.alist .tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.risklist{list-style:none;padding:0!important;display:grid;gap:6px}
+.risklist button{all:unset;min-width:0;cursor:pointer;display:block;font-size:14px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.risklist button:hover{border-color:var(--accent)}
+.cons{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:22px}
+.cons div{border-top:2px solid var(--line);padding-top:10px;font-size:14px;color:var(--muted)}
+.cons b{display:block;color:var(--ink);font-size:15px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="index.html"><i></i>AI security frameworks</a>
+<nav class="nav" aria-label="Frameworks"><a href="owasp.html">OWASP Top 10s</a><a href="nist-ai-rmf.html">NIST AI RMF</a><a href="nist-ai-600-1.html" aria-current="page">NIST AI 600-1</a><a href="iso-42001.html">ISO/IEC 42001</a><a href="mitre-atlas.html">MITRE ATLAS</a></nav></div></header>
+
+<section class="band hero"><div class="wrap">
+<div>
+<h1>Information integrity draws the most actions of the twelve generative AI risks</h1>
+<p class="lede">The Generative AI Profile (NIST AI 600-1) names 12 risks that generative AI creates or makes worse, and suggests 212 actions, each filed under an AI RMF subcategory and tagged with the risks it addresses. The map counts them. Darker means more actions.</p>
+</div>
+<div class="facts">
+<div><b>12</b><span>risks</span></div>
+<div><b>212</b><span>suggested actions</span></div>
+<div><b>19</b><span>AI RMF categories used</span></div>
+<div><b>Jul 2024</b><span>published, still current</span></div>
+</div>
+</div></section>
+
+<main class="band"><div class="wrap stage">
+<div>
+<div class="tools">
+<input id="q" class="search" type="search" placeholder="Search actions, e.g. provenance, red team" aria-label="Search actions">
+<select id="actor" class="chip" aria-label="AI actor task"><option value="">All AI actor tasks</option></select>
+</div>
+<div class="scroll"><table class="heat" id="heat"></table></div>
+<div class="cons">
+<div><b>Governance</b>Apply existing policies to GAI and fill the gaps, including third-party models and content.</div>
+<div><b>Content provenance</b>Track where content came from and how it changed: watermarking, metadata, detection.</div>
+<div><b>Pre-deployment testing</b>Go beyond benchmarks: red-teaming, field testing and structured public feedback.</div>
+<div><b>Incident disclosure</b>Document, report and share GAI incidents so others can learn and respond.</div>
+</div>
+<p class="muted" style="font-size:14px;margin-top:10px">These four primary considerations came out of NIST's public working group and frame many of the actions.</p>
+</div>
+<aside class="panel" id="panel" aria-live="polite"></aside>
+</div></main>
+
+<footer class="band foot"><div class="wrap">
+Sources, checked 12 Dec 2026:
+<ul>
+<li><a href="https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence">NIST AI 600-1, Generative AI Profile (26 Jul 2024)</a>. Risk definitions and action text are NIST's.</li>
+<li>Action table parsed from IBM's <a href="https://github.com/IBM/ai-atlas-nexus">AI Atlas Nexus</a> extraction of NIST AI 600-1 and checked against the <a href="https://github.com/CloudSecurityAlliance-DataSets/dataset-public-laws-regulations-standards">CSA standards dataset</a> (212 action IDs in both). One action also lists "civil rights violations", which is not one of the twelve.</li>
+<li>The SI RMF 2.0 draft (Dec 2026) does not say whether this profile's mappings carry over; NIST has not revised AI 600-1.</li>
+</ul>
+</div></footer>
+
+<script src="data/rmf.js"></script>
+<script src="data/genai.js"></script>
+<script src="assets/common.js"></script>
+<script>
+{
+const {esc, $, $$} = U;
+const SHORT = {'cbrn-information-or-capabilities':'CBRN','confabulation':'Confabulation','dangerous-violent-or-hateful-content':'Violent or hateful','data-privacy':'Data privacy','environmental-impacts':'Environmental','harmful-bias-and-homogenization':'Harmful bias','human-ai-configuration':'Human-AI configuration','information-integrity':'Information integrity','information-security':'Information security','intellectual-property':'Intellectual property','obscene-degrading-and-or-abusive-content':'Obscene or abusive','value-chain-and-component-integration':'Value chain'};
+const risks = GENAI.risks, acts = GENAI.actions, cats = RMF.categories;
+const RK = Object.fromEntries(risks.map(r => [r.id, r])), C = Object.fromEntries(cats.map(c => [c.id, c])), S = Object.fromEntries(RMF.subcategories.map(s => [s.id, s]));
+const catOf = a => a.sub.replace(/\.\d+$/, '');
+const FNN = {GV:'Govern', MP:'Map', MS:'Measure', MG:'Manage'}, FCOL = {GV:'var(--purple)', MP:'var(--blue)', MS:'var(--teal)', MG:'var(--accent)'};
+const actors = [...new Set(acts.flatMap(a => a.actors))].sort();
+$('#actor').insertAdjacentHTML('beforeend', actors.map(a => `<option>${esc(a)}</option>`).join(''));
+let actor = '', q = '', cur = null;
+const pool = () => acts.filter(a => (!actor || a.actors.includes(actor)) && (!q || a.text.toLowerCase().includes(q) || a.id.toLowerCase().includes(q)));
+
+function table() {
+  const A = pool();
+  const n = (r, c) => A.filter(a => a.risks.includes(r) && catOf(a) === c).length;
+  const grid = risks.map(r => cats.map(c => n(r.id, c.id)));
+  const max = Math.max(1, ...grid.flat());
+  const rt = risks.map(r => A.filter(a => a.risks.includes(r.id)).length), rmax = Math.max(1, ...rt);
+  const fns = Object.keys(FNN).map(f => `<th colspan="${cats.filter(c => c.fn === f).length}" style="border-color:${FCOL[f]}">${FNN[f]}</th>`).join('');
+  $('#heat').innerHTML = `<thead><tr class="fns"><th></th>${fns}<th></th></tr>
+  <tr class="cats"><th class="sr">Risk</th>${cats.map(c => `<th><button data-go="${c.id}" title="${esc(c.text)}">${c.id.slice(3)}</button></th>`).join('')}<th>All</th></tr></thead>
+  <tbody>${risks.map((r, i) => `<tr class="${cur === r.id ? 'rowsel' : ''}"><th><button data-go="${r.id}"><span>${esc(r.name)}</span><i style="width:${rt[i] / rmax * 100}%"></i></button></th>${grid[i].map((v, j) => {
+    const sel = cur === r.id + '|' + cats[j].id;
+    return `<td><button class="${v ? '' : 'z'}${sel ? ' sel' : ''}" ${v ? `data-cell="${r.id}|${cats[j].id}"` : 'tabindex="-1" aria-hidden="true"'} style="background:${v ? `color-mix(in srgb,var(--accent) ${Math.round(12 + v / max * 78)}%,var(--bg))` : 'var(--panel)'};color:${v / max > .55 ? 'var(--bg)' : 'inherit'}" ${v ? `aria-label="${esc(r.name)}, ${cats[j].id}: ${v} actions"` : ''}>${v || ''}</button></td>`;
+  }).join('')}<td class="tot">${rt[i]}</td></tr>`).join('')}</tbody>`;
+}
+const tags = a => `<div class="tags">${a.risks.map(r => `<span class="tag">${esc(SHORT[r])}</span>`).join('')}${a.other.map(o => `<span class="tag">${esc(o)}</span>`).join('')}</div>`;
+const alist = A => A.length ? `<ul class="alist">${A.map(a => `<li><span class="aid">${a.id}</span>${U.hl(a.text, q)}${tags(a)}</li>`).join('')}</ul>` : '<p class="muted">No actions match the current filter.</p>';
+const filt = () => (actor ? ` for ${esc(actor)}` : '') + (q ? ` matching "${esc(q)}"` : '');
+function show(id) {
+  cur = id; table();
+  const P = $('#panel'), A = pool();
+  if (RK[id]) {
+    const r = RK[id], my = A.filter(a => a.risks.includes(id));
+    P.innerHTML = `<p class="kicker">Generative AI risk</p><h2>${esc(r.name)}</h2><p>${esc(r.desc)}</p><h3>${my.length} actions${filt()}</h3>${alist(my)}`;
+  } else if (C[id]) {
+    const c = C[id], my = A.filter(a => catOf(a) === id);
+    P.innerHTML = `<p class="kicker">AI RMF category, ${FNN[c.fn]}</p><h2>${id.replace('-', ' ')}</h2><p>${esc(c.text)}</p><h3>${my.length} actions${filt()}</h3>${alist(my)}`;
+  } else if (S[id]) {
+    const s = S[id], my = A.filter(a => a.sub === id);
+    P.innerHTML = `<p class="kicker">AI RMF subcategory, ${FNN[id.slice(0, 2)]}</p><h2>${id.replace('-', ' ')}</h2><p>${esc(s.text)}</p><p class="muted"><a href="nist-ai-rmf.html#${U.key(id)}">Show on the AI RMF wheel</a></p><h3>${my.length} actions${filt()}</h3>${alist(my)}`;
+  } else if (id && id.includes('|')) {
+    const [r, c] = id.split('|'), my = A.filter(a => a.risks.includes(r) && catOf(a) === c);
+    P.innerHTML = `<p class="kicker">${esc(RK[r].name)} in ${c.replace('-', ' ')}</p><h2>${my.length} action${my.length === 1 ? '' : 's'}</h2><p class="muted">${esc(C[c].text)}</p>${alist(my)}`;
+  } else if (q || actor) {
+    P.innerHTML = `<p class="kicker">Filter</p><h2>${A.length} actions${filt()}</h2>${alist(A)}`;
+  } else {
+    const tot = risks.map(r => [r, acts.filter(a => a.risks.includes(r.id)).length]).sort((a, b) => b[1] - a[1]);
+    P.innerHTML = `<p class="kicker">How to read this</p><h2>Rows are risks, columns are where the action sits in the AI RMF</h2><p class="muted">Each action can address several risks, so row totals add up to more than 212. Click a risk name, a column number or a cell.</p>
+    <h3>Actions per risk</h3><ul class="risklist">${tot.map(([r, n]) => `<li><button data-go="${r.id}">${esc(r.name)}: ${n}</button></li>`).join('')}</ul>`;
+  }
+}
+$('#q').addEventListener('input', e => { q = e.target.value.trim().toLowerCase(); show(cur); });
+$('#actor').addEventListener('change', e => { actor = e.target.value; show(cur); });
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-go],[data-cell]'); if (!t) return;
+  if (t.dataset.cell) show(t.dataset.cell); else U.pick(t.dataset.go);
+  U.reveal($('#panel'));
+});
+U.known(RMF.subcategories.map(s => s.id));
+U.route(show);
+}
+</script>
+</body>
+</html>
