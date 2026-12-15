@@ -1,11 +1,14 @@
-# build outputs and copies made by lib/make_page.py
-*/out/
-*/voice/out/
-*/index.html
-*/events.json
-*/fonts/
-*/assets/
-*/glyphs.json
-llm[0-9][0-9]-*/llm[0-9][0-9]-*[!p].mp4
-full/*.mp4
-!full/*-720p.mp4
+# build outputs, and the copies lib/make_page.py puts next to each page
+/*/out/
+/*/voice/out/
+/*/index.html
+/*/events.json
+/[!l]*/fonts/
+/[!l]*/assets/
+/[!l]*/glyphs.json
+/llm*/fonts/
+/llm*/assets/
+/llm*/glyphs.json
+# 1080p films go to GitHub Releases; only the 720p copies are kept in git
+/*/*.mp4
+!/*/*-720p.mp4
