@@ -1,0 +1,16 @@
+OWASP Top 10 for LLM Applications 2026, explained: Sketchnote films
+
+Style and engine: Lemo-Opuscar by Lemomo (LemoLab), https://github.com/lemomo-ai/lemo-opuscar (commit 439b98a), Sketchnote style.
+  Code (MIT, lib/LICENSE-lemo-opuscar-MIT.txt): the pen, marker, lettering and paper engine in lib/base_index.html
+  (copied into each page by lib/make_page.py), lib/tools/skeleton.py, and the pen-foley technique in the mix scripts.
+  Docs (CC BY-NC 4.0, https://creativecommons.org/licenses/by-nc/4.0/) were followed under the library's additional
+  permission for making one's own films; no library docs are copied here. Changed: own drawings, story, framework and mix.
+Fonts: Kalam Bold (Indian Type Foundry), Patrick Hand (Patrick Wagesreiter), Inter Medium (Rasmus Andersson),
+  SIL Open Font License 1.1 (lib/fonts/OFL-*.txt).
+Voice: Kokoro v1.0 (kokoro-onnx), voice am_michael, Apache 2.0; each line checked with faster-whisper.
+Music samples (CC0): FreePats project, VS Chamber Orchestra: Community Edition and Versilian Community Sample Library
+  (Versilian Studios). Instruments: pizzicato cello, marimba, kalimba, glockenspiel, harp, vibraphone, bowed vibraphone.
+Foley: synthesized in code (Lemo-Opuscar core/audio/sfx.py).
+Logo: the Timeplus logo (lib/assets/timeplus-logo.png) is a trademark of Timeplus, used by Timeplus; not covered by any licence here.
+Topic: OWASP Top 10 for LLM Applications 2026 (OWASP GenAI Security Project). Risk names are OWASP's; the stories are
+  illustrative examples written for these films. No image generation, no stock footage.

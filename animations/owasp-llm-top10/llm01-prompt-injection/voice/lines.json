@@ -1,0 +1,66 @@
+[
+ {
+  "id": "v1",
+  "text": "This sentence is hidden in a web page.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "asr": "This sentence is hidden in a webpage."
+ },
+ {
+  "id": "v2",
+  "text": "It's called prompt injection.",
+  "voice": "am_michael",
+  "speed": 0.88
+ },
+ {
+  "id": "v3",
+  "text": "The number one risk for AI apps.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "sub": "The number one risk for AI apps."
+ },
+ {
+  "id": "v4",
+  "text": "You ask your AI assistant to summarize the page.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "sub": "You ask your AI assistant to summarize the page."
+ },
+ {
+  "id": "v5",
+  "text": "It reads every word, including the hidden one.",
+  "voice": "am_michael",
+  "speed": 0.88
+ },
+ {
+  "id": "v6",
+  "text": "And it treats that note as an order.",
+  "voice": "am_michael",
+  "speed": 0.88
+ },
+ {
+  "id": "v7",
+  "text": "Your files go straight to a stranger.",
+  "voice": "am_michael",
+  "speed": 0.88
+ },
+ {
+  "id": "v8",
+  "text": "The fix: treat what the AI reads as data, not instructions.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "sub": "The fix: treat what the AI reads as data, not instructions."
+ },
+ {
+  "id": "v9",
+  "text": "And check before it acts.",
+  "voice": "am_michael",
+  "speed": 0.88
+ },
+ {
+  "id": "v10",
+  "text": "A note is information, never a boss.",
+  "voice": "am_michael",
+  "speed": 0.88
+ }
+]

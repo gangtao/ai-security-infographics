@@ -1,0 +1,39 @@
+1
+00:00:00,500 --> 00:00:03,658
+This sentence is hidden in a web page.
+
+2
+00:00:04,500 --> 00:00:06,400
+It's called prompt injection.
+
+3
+00:00:06,500 --> 00:00:09,422
+The number one risk for AI apps.
+
+4
+00:00:11,700 --> 00:00:15,600
+You ask your AI assistant to summarize the page.
+
+5
+00:00:15,700 --> 00:00:19,268
+It reads every word, including the hidden one.
+
+6
+00:00:20,100 --> 00:00:22,600
+And it treats that note as an order.
+
+7
+00:00:22,700 --> 00:00:25,594
+Your files go straight to a stranger.
+
+8
+00:00:26,100 --> 00:00:31,000
+The fix: treat what the AI reads as data, not instructions.
+
+9
+00:00:31,100 --> 00:00:33,383
+And check before it acts.
+
+10
+00:00:34,400 --> 00:00:37,799
+A note is information, never a boss.

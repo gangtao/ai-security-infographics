@@ -1,0 +1,11 @@
+# build outputs and copies made by lib/make_page.py
+*/out/
+*/voice/out/
+*/index.html
+*/events.json
+*/fonts/
+*/assets/
+*/glyphs.json
+llm[0-9][0-9]-*/llm[0-9][0-9]-*[!p].mp4
+full/*.mp4
+!full/*-720p.mp4

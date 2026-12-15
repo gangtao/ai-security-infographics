@@ -11,6 +11,8 @@ Six interactive infographics, styled after the Timeplus site (Inter, ink #19171D
 | `mitre-atlas.html` | MITRE ATLAS | data release 2026.11 | full tactic × technique matrix |
 | `maestro.html` | CSA MAESTRO (agentic AI threat modeling) | Feb 2025 (v2 expected Jan 2027) | 7 layers, 50 layer threats, 5 cross-layer threats, 6-step process |
 
+Films: [OWASP Top 10 for LLM Applications 2026, explained in sketchnotes](animations/owasp-llm-top10/), short narrated videos, one per risk.
+
 Plain static files: open `index.html`, or serve the folder with any static host (GitHub Pages works as is). No build step.
 
 ## Data
