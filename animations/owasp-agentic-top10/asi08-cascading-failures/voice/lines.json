@@ -1,0 +1,74 @@
+[
+ {
+  "id": "v1",
+  "text": "One wrong number, passed from agent to agent.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.5
+ },
+ {
+  "id": "v2",
+  "text": "It's called cascading failures.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 1.2
+ },
+ {
+  "id": "v3",
+  "text": "Number eight on the Oh-wasp list for AI agents.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.35,
+  "sub": "Number eight on the OWASP list for AI agents.",
+  "asr": "Number eight on the OWASP list for AI agents."
+ },
+ {
+  "id": "v4",
+  "text": "A pricing agent sets the price of a new laptop.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 1.4
+ },
+ {
+  "id": "v5",
+  "text": "It misreads one field, and lists it at nine dollars.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.7
+ },
+ {
+  "id": "v6",
+  "text": "The ordering agent trusts it. So does the billing agent.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.9
+ },
+ {
+  "id": "v7",
+  "text": "Thousands of orders go through before anyone looks.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.6
+ },
+ {
+  "id": "v8",
+  "text": "The fix: put checks and circuit breakers between agents.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 1.3
+ },
+ {
+  "id": "v9",
+  "text": "And stop the chain when something looks wrong.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.5
+ },
+ {
+  "id": "v10",
+  "text": "Every chain needs a breaker.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 1.1
+ }
+]

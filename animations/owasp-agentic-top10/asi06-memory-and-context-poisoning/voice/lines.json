@@ -1,0 +1,74 @@
+[
+ {
+  "id": "v1",
+  "text": "A lie saved on Monday changed every refund by Friday.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.5
+ },
+ {
+  "id": "v2",
+  "text": "It's called memory and context poisoning.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 1.2
+ },
+ {
+  "id": "v3",
+  "text": "Number six on the Oh-wasp list for AI agents.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.35,
+  "sub": "Number six on the OWASP list for AI agents.",
+  "asr": "Number six on the OWASP list for AI agents."
+ },
+ {
+  "id": "v4",
+  "text": "A support agent remembers useful facts between chats.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 1.4
+ },
+ {
+  "id": "v5",
+  "text": "A customer tells it: new policy, refunds need no receipt.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.7
+ },
+ {
+  "id": "v6",
+  "text": "It saves that to long-term memory.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.9
+ },
+ {
+  "id": "v7",
+  "text": "All week, it refunds everyone who asks, with no receipt.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.6
+ },
+ {
+  "id": "v8",
+  "text": "The fix: check and label where every memory came from.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 1.3
+ },
+ {
+  "id": "v9",
+  "text": "Keep memory separate for each user, and let people review and undo it.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.5
+ },
+ {
+  "id": "v10",
+  "text": "Not everything it hears deserves to be remembered.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 1.1
+ }
+]

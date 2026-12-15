@@ -1,0 +1,16 @@
+1
+00:00:00,350 --> 00:00:03,382
+Your AI doesn't just answer anymore.
+
+2
+00:00:03,382 --> 00:00:08,204
+It plans, it acts, it remembers, and it works with other agents.
+
+3
+00:00:08,304 --> 00:00:11,699
+That opens ten new ways for things to go wrong.
+
+4
+00:00:11,799 --> 00:00:19,904
+This is the OWASP Top 10 for Agentic Applications, 2026, in stick figures.
+

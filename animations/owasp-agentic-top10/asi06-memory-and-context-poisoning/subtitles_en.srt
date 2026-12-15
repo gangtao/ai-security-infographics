@@ -1,0 +1,40 @@
+1
+00:00:00,350 --> 00:00:05,057
+A lie saved on Monday changed every refund by Friday.
+
+2
+00:00:05,757 --> 00:00:09,101
+It's called memory and context poisoning.
+
+3
+00:00:08,951 --> 00:00:12,680
+Number six on the OWASP list for AI agents.
+
+4
+00:00:13,580 --> 00:00:18,034
+A support agent remembers useful facts between chats.
+
+5
+00:00:18,234 --> 00:00:23,191
+A customer tells it: new policy, refunds need no receipt.
+
+6
+00:00:23,591 --> 00:00:26,274
+It saves that to long-term memory.
+
+7
+00:00:26,374 --> 00:00:30,866
+All week, it refunds everyone who asks, with no receipt.
+
+8
+00:00:31,666 --> 00:00:35,641
+The fix: check and label where every memory came from.
+
+9
+00:00:35,641 --> 00:00:40,907
+Keep memory separate for each user, and let people review and undo it.
+
+10
+00:00:41,507 --> 00:00:45,084
+Not everything it hears deserves to be remembered.
+

@@ -1,0 +1,40 @@
+1
+00:00:00,350 --> 00:00:04,019
+One wrong number, passed from agent to agent.
+
+2
+00:00:04,719 --> 00:00:07,244
+It's called cascading failures.
+
+3
+00:00:07,094 --> 00:00:10,889
+Number eight on the OWASP list for AI agents.
+
+4
+00:00:11,789 --> 00:00:15,888
+A pricing agent sets the price of a new laptop.
+
+5
+00:00:16,088 --> 00:00:20,343
+It misreads one field, and lists it at nine dollars.
+
+6
+00:00:20,743 --> 00:00:25,163
+The ordering agent trusts it. So does the billing agent.
+
+7
+00:00:25,263 --> 00:00:29,129
+Thousands of orders go through before anyone looks.
+
+8
+00:00:29,929 --> 00:00:34,166
+The fix: put checks and circuit breakers between agents.
+
+9
+00:00:34,166 --> 00:00:37,216
+And stop the chain when something looks wrong.
+
+10
+00:00:37,816 --> 00:00:40,193
+Every chain needs a breaker.
+

@@ -1,0 +1,74 @@
+[
+ {
+  "id": "v1",
+  "text": "A small agent asked a big one for a favour.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.5
+ },
+ {
+  "id": "v2",
+  "text": "It's called identity and privilege abuse.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 1.2
+ },
+ {
+  "id": "v3",
+  "text": "Number three on the Oh-wasp list for AI agents.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.35,
+  "sub": "Number three on the OWASP list for AI agents.",
+  "asr": "Number three on the OWASP list for AI agents."
+ },
+ {
+  "id": "v4",
+  "text": "A calendar agent can only read your schedule.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 1.4
+ },
+ {
+  "id": "v5",
+  "text": "A finance agent works with your full access, and helps other agents.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.7
+ },
+ {
+  "id": "v6",
+  "text": "So the calendar agent asks it: please pay this invoice.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.9
+ },
+ {
+  "id": "v7",
+  "text": "The finance agent pays. Nobody checks who really asked.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.6
+ },
+ {
+  "id": "v8",
+  "text": "The fix: one identity for each agent, with short-lived, narrow keys.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 1.3
+ },
+ {
+  "id": "v9",
+  "text": "And tie each action to the person who started it.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.5
+ },
+ {
+  "id": "v10",
+  "text": "A favour is not a permission.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 1.1
+ }
+]

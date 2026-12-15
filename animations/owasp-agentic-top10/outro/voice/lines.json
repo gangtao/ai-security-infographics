@@ -1,0 +1,38 @@
+[
+ {
+  "id": "v1",
+  "text": "Three habits cover most of the list.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.5
+ },
+ {
+  "id": "v2",
+  "text": "Give every agent its own identity, and the smallest keys that do the job.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.6
+ },
+ {
+  "id": "v3",
+  "text": "Put checks between agents, and between agents and people.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.6
+ },
+ {
+  "id": "v4",
+  "text": "And watch what agents do over time, with a kill switch ready.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.6
+ },
+ {
+  "id": "v5",
+  "text": "Agents are coworkers. Treat them with the same care.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.8,
+  "tail": 3.6
+ }
+]

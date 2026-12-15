@@ -1,0 +1,12 @@
+0:00  intro
+0:21  asi01-agent-goal-hijack
+1:07  asi02-tool-misuse-and-exploitation
+1:53  asi03-identity-and-privilege-abuse
+2:39  asi04-agentic-supply-chain-vulnerabilities
+3:26  asi05-unexpected-code-execution
+4:15  asi06-memory-and-context-poisoning
+5:01  asi07-insecure-inter-agent-communication
+5:51  asi08-cascading-failures
+6:33  asi09-human-agent-trust-exploitation
+7:19  asi10-rogue-agents
+8:06  outro

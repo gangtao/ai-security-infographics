@@ -1,0 +1,40 @@
+1
+00:00:00,350 --> 00:00:03,760
+A small agent asked a big one for a favour.
+
+2
+00:00:04,460 --> 00:00:07,897
+It's called identity and privilege abuse.
+
+3
+00:00:07,747 --> 00:00:11,503
+Number three on the OWASP list for AI agents.
+
+4
+00:00:12,403 --> 00:00:16,060
+A calendar agent can only read your schedule.
+
+5
+00:00:16,260 --> 00:00:21,561
+A finance agent works with your full access, and helps other agents.
+
+6
+00:00:21,961 --> 00:00:26,404
+So the calendar agent asks it: please pay this invoice.
+
+7
+00:00:26,504 --> 00:00:31,204
+The finance agent pays. Nobody checks who really asked.
+
+8
+00:00:32,004 --> 00:00:37,722
+The fix: one identity for each agent, with short-lived, narrow keys.
+
+9
+00:00:37,722 --> 00:00:41,204
+And tie each action to the person who started it.
+
+10
+00:00:41,804 --> 00:00:44,298
+A favour is not a permission.
+

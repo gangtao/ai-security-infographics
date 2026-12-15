@@ -1,0 +1,40 @@
+1
+00:00:00,350 --> 00:00:04,489
+Fix my build, you said. It ran a stranger's script.
+
+2
+00:00:05,189 --> 00:00:08,470
+It's called unexpected code execution.
+
+3
+00:00:08,320 --> 00:00:12,164
+Number five on the OWASP list for AI agents.
+
+4
+00:00:13,064 --> 00:00:16,450
+A coding agent tries to fix a failing build.
+
+5
+00:00:16,650 --> 00:00:20,437
+A comment on the issue suggests one quick command.
+
+6
+00:00:20,837 --> 00:00:24,506
+Download this script, and run it. The agent does.
+
+7
+00:00:24,606 --> 00:00:29,800
+Now an outsider's code runs on your server, next to your secrets.
+
+8
+00:00:30,600 --> 00:00:36,826
+The fix: run agent code in a sandbox, with no secrets and little network.
+
+9
+00:00:36,826 --> 00:00:41,591
+And ask before it installs or runs anything from outside.
+
+10
+00:00:42,191 --> 00:00:46,868
+A stranger's code runs in the sandbox, or not at all.
+

@@ -1,0 +1,33 @@
+[
+ {
+  "id": "v1",
+  "text": "Your AI doesn't just answer anymore.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.5
+ },
+ {
+  "id": "v2",
+  "text": "It plans, it acts, it remembers, and it works with other agents.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.5
+ },
+ {
+  "id": "v3",
+  "text": "That opens ten new ways for things to go wrong.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.6
+ },
+ {
+  "id": "v4",
+  "text": "This is the Oh-wasp Top 10 for Agentic Applications, 2026, in stick figures.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.6,
+  "sub": "This is the OWASP Top 10 for Agentic Applications, 2026, in stick figures.",
+  "asr": "This is the OWASP Top 10 for Agentic Applications, 2026, in stick figures.",
+  "tail": 3.6
+ }
+]

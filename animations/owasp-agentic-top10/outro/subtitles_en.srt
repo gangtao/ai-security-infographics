@@ -1,0 +1,20 @@
+1
+00:00:00,350 --> 00:00:03,111
+Three habits cover most of the list.
+
+2
+00:00:03,211 --> 00:00:09,169
+Give every agent its own identity, and the smallest keys that do the job.
+
+3
+00:00:09,269 --> 00:00:13,792
+Put checks between agents, and between agents and people.
+
+4
+00:00:13,892 --> 00:00:18,457
+And watch what agents do over time, with a kill switch ready.
+
+5
+00:00:18,757 --> 00:00:22,845
+Agents are coworkers. Treat them with the same care.
+
