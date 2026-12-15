@@ -1,0 +1,52 @@
+1
+00:00:00,350 --> 00:00:07,660
+AI security frameworks, explained. This one is ISO/IEC 42001.
+
+2
+00:00:07,760 --> 00:00:13,505
+It's the standard you can be certified against, for an AI management system.
+
+3
+00:00:13,705 --> 00:00:21,701
+Read it like an assembly manual. Clauses four to ten are the steps, in a plan, do, check, act loop.
+
+4
+00:00:22,201 --> 00:00:27,669
+Step four: context. Who cares about your AI, and what is in scope.
+
+5
+00:00:27,669 --> 00:00:33,582
+Step five: leadership. Top management sets an AI policy, and owns it.
+
+6
+00:00:33,582 --> 00:00:40,636
+Step six: planning. Assess the AI risks, decide how to treat them, and set objectives.
+
+7
+00:00:40,636 --> 00:00:45,727
+Step seven: support. People, skills, documents, and awareness.
+
+8
+00:00:45,827 --> 00:00:53,073
+Step eight: operation. Run the plan, including an impact assessment for each AI system.
+
+9
+00:00:53,173 --> 00:01:00,341
+Step nine: performance evaluation. Monitor, audit internally, and review as management.
+
+10
+00:01:00,441 --> 00:01:05,275
+Step ten: improvement. Fix what's wrong, and keep getting better.
+
+11
+00:01:05,775 --> 00:01:15,900
+The parts list is Annex A: thirty-eight controls in nine groups, from AI policy and data to third-party relationships.
+
+12
+00:01:16,000 --> 00:01:23,954
+You consider every control, and record which ones you apply, and why, in a statement of applicability.
+
+13
+00:01:24,354 --> 00:01:30,105
+A management system that runs the loop, and a parts list to treat what it finds.
+

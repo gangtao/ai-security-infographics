@@ -1,0 +1,96 @@
+[
+ {
+  "id": "v1",
+  "text": "AI security frameworks, explained. This one is I S O forty-two thousand and one.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.5,
+  "sub": "AI security frameworks, explained. This one is ISO/IEC 42001.",
+  "asr": "AI security frameworks, explained. This one is ISO/IEC 42001."
+ },
+ {
+  "id": "v2",
+  "text": "It's the standard you can be certified against, for an AI management system.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.6
+ },
+ {
+  "id": "v3",
+  "text": "Read it like an assembly manual. Clauses four to ten are the steps, in a plan, do, check, act loop.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.7
+ },
+ {
+  "id": "v4",
+  "text": "Step four: context. Who cares about your AI, and what is in scope.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 1.0
+ },
+ {
+  "id": "v5",
+  "text": "Step five: leadership. Top management sets an AI policy, and owns it.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.5
+ },
+ {
+  "id": "v6",
+  "text": "Step six: planning. Assess the AI risks, decide how to treat them, and set objectives.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.5
+ },
+ {
+  "id": "v7",
+  "text": "Step seven: support. People, skills, documents, and awareness.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.5
+ },
+ {
+  "id": "v8",
+  "text": "Step eight: operation. Run the plan, including an impact assessment for each AI system.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.6
+ },
+ {
+  "id": "v9",
+  "text": "Step nine: performance evaluation. Monitor, audit internally, and review as management.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.6
+ },
+ {
+  "id": "v10",
+  "text": "Step ten: improvement. Fix what's wrong, and keep getting better.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.6
+ },
+ {
+  "id": "v11",
+  "text": "The parts list is Annex A: thirty-eight controls in nine groups, from AI policy and data to third-party relationships.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 1.0
+ },
+ {
+  "id": "v12",
+  "text": "You consider every control, and record which ones you apply, and why, in a statement of applicability.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.6
+ },
+ {
+  "id": "v13",
+  "text": "A management system that runs the loop, and a parts list to treat what it finds.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.9,
+  "tail": 4.0
+ }
+]

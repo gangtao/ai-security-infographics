@@ -1,0 +1,94 @@
+[
+ {
+  "id": "v1",
+  "text": "AI security frameworks, explained. This one is the NIST AI Risk Management Framework.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.5
+ },
+ {
+  "id": "v2",
+  "text": "It's voluntary, and it describes outcomes, not a checklist.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.6
+ },
+ {
+  "id": "v3",
+  "text": "Its core is four functions: govern, map, measure and manage. Under them sit nineteen categories and seventy-two subcategories.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.7
+ },
+ {
+  "id": "v4",
+  "text": "Let's follow a team that wants to ship a support chatbot.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 1.0
+ },
+ {
+  "id": "v5",
+  "text": "Govern comes first, and stays underneath everything: who owns AI risk, what the policies are, and how people are trained.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.7
+ },
+ {
+  "id": "v6",
+  "text": "Map. Understand the context: who will use the chatbot, what could go wrong, and for whom.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.8
+ },
+ {
+  "id": "v7",
+  "text": "Measure. Test it: how often it's wrong, whether it leaks data, whether it treats people fairly.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.7
+ },
+ {
+  "id": "v8",
+  "text": "Manage. Act on what you found: fix the biggest risks, decide which ones to accept, and plan for incidents.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.7
+ },
+ {
+  "id": "v9",
+  "text": "Then go round again. Every release, every new use, the loop turns, with govern holding it together.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.9
+ },
+ {
+  "id": "v10",
+  "text": "The aim is trustworthy AI. NIST describes it with seven characteristics.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 1.0
+ },
+ {
+  "id": "v11",
+  "text": "Valid and reliable. Safe. Secure and resilient. Explainable. Privacy-enhanced. Fair. And accountable and transparent.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.4
+ },
+ {
+  "id": "v12",
+  "text": "A draft version two is out for comment. Version one is the one in force today.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.9
+ },
+ {
+  "id": "v13",
+  "text": "Govern underneath. Map, measure and manage around it.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.8,
+  "tail": 4.0
+ }
+]

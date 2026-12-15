@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/film.css">
 <style>
 .sect{margin-bottom:28px}
 .sect>h2{font-size:18px;margin-bottom:4px}
@@ -44,7 +45,7 @@
 <body>
 <header class="top"><div class="wrap"><a class="brand" href="index.html"><i></i>AI security frameworks</a>
 <nav class="nav" aria-label="Frameworks"><a href="owasp.html">OWASP Top 10s</a><a href="nist-ai-rmf.html">NIST AI RMF</a><a href="nist-ai-600-1.html">NIST AI 600-1</a><a href="iso-42001.html" aria-current="page">ISO/IEC 42001</a><a href="mitre-atlas.html">MITRE ATLAS</a><a href="maestro.html">CSA MAESTRO</a></nav></div></header>
-<div class="views"><div class="wrap"><div class="switch" role="group" aria-label="View"><button data-view="poster" aria-pressed="true">Poster</button><button data-view="live" aria-pressed="false">Interactive</button></div><a class="dl" href="posts/4-iso-42001.png">PNG, 2160×2700</a></div></div>
+<div class="views"><div class="wrap"><div class="switch" role="group" aria-label="View"><button data-view="poster" aria-pressed="true">Poster</button><button data-view="live" aria-pressed="false">Interactive</button></div><button class="watch" data-film="animations/frameworks/iso-42001/iso-42001-720p.mp4" data-poster="animations/frameworks/iso-42001/poster.jpg" data-title="ISO/IEC 42001, explained (1:34)" aria-label="Watch the ISO/IEC 42001 explainer film (1:34)"><span class="play" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M3 1.5 12 7 3 12.5Z" fill="currentColor"/></svg></span><span>Watch<span class="more"> the explainer</span></span><span class="len">1:34</span></button><a class="dl" href="posts/4-iso-42001.png">PNG, 2160×2700</a></div></div>
 <section class="band poster"><img src="posts/4-iso-42001.png" alt="Poster summarising this framework in one diagram" width="1080" height="1350"></section>
 
 <section class="band hero"><div class="wrap">
@@ -83,6 +84,7 @@ The standard's text is copyrighted by ISO. Clause and control titles are given a
 </div></footer>
 
 <script src="assets/common.js"></script>
+<script src="assets/film.js"></script>
 <script>
 {
 const {esc, $, $$} = U;

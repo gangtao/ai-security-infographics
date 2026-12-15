@@ -1,0 +1,16 @@
+<!doctype html><html><head><meta charset="utf-8"><title>ISO/IEC 42001 · AI security frameworks, explained</title>
+<style>
+@font-face{font-family:"Inter Manual";src:url(fonts/Inter.ttf) format("truetype");font-weight:100 900}
+html,body{margin:0;background:#F4F1EA;overflow:hidden}canvas{display:block}
+</style></head><body><canvas id="c"></canvas>
+<script src="vo.js"></script>
+<script type="module">
+const W = innerWidth, H = innerHeight, c = document.getElementById('c'); c.width = W; c.height = H;
+const g = c.getContext('2d');
+const F = await import('./film.js');
+await Promise.all(['700', '600', '500'].map(w => document.fonts.load(`${w} 40px "Inter Manual"`, 'Step0123456789×AIMS')));
+F.setup(); window.DUR = FILM_DUR; window.EV = F.events(); window.TEXTS = F.texts;
+window.render = (t) => F.render(g, t);
+window.render(0);
+window.READY = true;
+</script></body></html>

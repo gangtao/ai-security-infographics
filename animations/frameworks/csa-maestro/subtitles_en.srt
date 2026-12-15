@@ -1,0 +1,56 @@
+1
+00:00:00,350 --> 00:00:07,933
+AI security frameworks, explained. This one is MAESTRO, from the Cloud Security Alliance.
+
+2
+00:00:08,033 --> 00:00:11,244
+It's a way to threat-model AI agents.
+
+3
+00:00:11,444 --> 00:00:15,616
+Take an agent system apart, and you get seven layers.
+
+4
+00:00:16,116 --> 00:00:22,765
+Layer one, foundation models. Threat: adversarial examples that fool the model.
+
+5
+00:00:22,765 --> 00:00:27,348
+Layer two, data operations. Threat: poisoned data.
+
+6
+00:00:27,348 --> 00:00:33,352
+Layer three, agent frameworks. Threat: a compromised framework component.
+
+7
+00:00:33,352 --> 00:00:39,798
+Layer four, deployment and infrastructure. Threat: a tampered container image.
+
+8
+00:00:39,798 --> 00:00:47,572
+Layer five, evaluation and observability. Threat: manipulated metrics that hide a problem.
+
+9
+00:00:47,572 --> 00:00:55,014
+Layer six, security and compliance. Threat: getting past the security agents themselves.
+
+10
+00:00:55,014 --> 00:01:01,938
+Layer seven, the agent ecosystem. Threat: an agent pretending to be a trusted one.
+
+11
+00:01:02,438 --> 00:01:09,180
+Then MAESTRO asks the harder question: how does a weakness in one layer travel to another?
+
+12
+00:01:09,280 --> 00:01:15,299
+A compromised library in layer three spreads into everything built on top of it.
+
+13
+00:01:15,599 --> 00:01:22,348
+In all: fifty threats in the layers, five that cross between them, and six steps to work through.
+
+14
+00:01:22,748 --> 00:01:27,098
+Threat-model layer by layer, then look between the layers.
+

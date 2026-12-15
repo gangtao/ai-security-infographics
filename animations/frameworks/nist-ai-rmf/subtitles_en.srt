@@ -1,0 +1,52 @@
+1
+00:00:00,350 --> 00:00:08,083
+AI security frameworks, explained. This one is the NIST AI Risk Management Framework.
+
+2
+00:00:08,183 --> 00:00:12,724
+It's voluntary, and it describes outcomes, not a checklist.
+
+3
+00:00:12,924 --> 00:00:23,477
+Its core is four functions: govern, map, measure and manage. Under them sit nineteen categories and seventy-two subcategories.
+
+4
+00:00:23,977 --> 00:00:28,095
+Let's follow a team that wants to ship a support chatbot.
+
+5
+00:00:28,295 --> 00:00:37,684
+Govern comes first, and stays underneath everything: who owns AI risk, what the policies are, and how people are trained.
+
+6
+00:00:37,984 --> 00:00:44,491
+Map. Understand the context: who will use the chatbot, what could go wrong, and for whom.
+
+7
+00:00:44,691 --> 00:00:51,385
+Measure. Test it: how often it's wrong, whether it leaks data, whether it treats people fairly.
+
+8
+00:00:51,585 --> 00:00:59,991
+Manage. Act on what you found: fix the biggest risks, decide which ones to accept, and plan for incidents.
+
+9
+00:01:00,391 --> 00:01:07,383
+Then go round again. Every release, every new use, the loop turns, with govern holding it together.
+
+10
+00:01:07,883 --> 00:01:14,004
+The aim is trustworthy AI. NIST describes it with seven characteristics.
+
+11
+00:01:13,904 --> 00:01:23,662
+Valid and reliable. Safe. Secure and resilient. Explainable. Privacy-enhanced. Fair. And accountable and transparent.
+
+12
+00:01:24,062 --> 00:01:30,497
+A draft version two is out for comment. Version one is the one in force today.
+
+13
+00:01:30,797 --> 00:01:35,091
+Govern underneath. Map, measure and manage around it.
+

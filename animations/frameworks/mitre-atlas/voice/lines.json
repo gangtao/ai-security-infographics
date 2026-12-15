@@ -1,0 +1,123 @@
+[
+ {
+  "id": "v1",
+  "text": "AI security frameworks, explained. This one is MITRE Atlas.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.5,
+  "sub": "AI security frameworks, explained. This one is MITRE ATLAS.",
+  "asr": "AI security frameworks, explained. This one is MITRE ATLAS."
+ },
+ {
+  "id": "v2",
+  "text": "Atlas maps how real attackers go after AI systems, from real incidents and red-team research.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.6,
+  "sub": "ATLAS maps how real attackers go after AI systems, from real incidents and red-team research.",
+  "asr": "ATLAS maps how real attackers go after AI systems, from real incidents and red-team research."
+ },
+ {
+  "id": "v3",
+  "text": "Picture it as a metro map. Sixteen tactics are the stations, from reconnaissance to impact, and two hundred and thirty-five techniques are the ways between them.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.7
+ },
+ {
+  "id": "v4",
+  "text": "Let's ride one line. The target: a company's support assistant, which answers from the help pages it has indexed.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 1.0
+ },
+ {
+  "id": "v5",
+  "text": "Reconnaissance. The attacker finds out which pages the assistant indexes.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.8
+ },
+ {
+  "id": "v6",
+  "text": "Resource development. They write a page that looks like a normal help article, with instructions hidden inside.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.5
+ },
+ {
+  "id": "v7",
+  "text": "Initial access. They get it onto a public page the assistant reads.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.5
+ },
+ {
+  "id": "v8",
+  "text": "Execution. A customer asks a question. The assistant pulls in the page and follows the hidden prompt. That is prompt injection.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.6
+ },
+ {
+  "id": "v9",
+  "text": "Persistence. The page stays in the index, so it fires again for every customer who asks. That is R A G poisoning.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.6,
+  "sub": "Persistence. The page stays in the index, so it fires again for every customer who asks. That is RAG poisoning.",
+  "asr": "Persistence. The page stays in the index, so it fires again for every customer who asks. That is RAG poisoning."
+ },
+ {
+  "id": "v10",
+  "text": "Exfiltration. The assistant uses its email tool to send the customer's account details out.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.6
+ },
+ {
+  "id": "v11",
+  "text": "Impact. Real customers are harmed, and so is trust in the company.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.6
+ },
+ {
+  "id": "v12",
+  "text": "Now the defences. Each mitigation is a signal that can close a station.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 1.2
+ },
+ {
+  "id": "v13",
+  "text": "Check what gets indexed, and screen retrieved text before the model acts on it.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.5
+ },
+ {
+  "id": "v14",
+  "text": "Limit which tools the assistant may call, and ask a person before data leaves.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.5
+ },
+ {
+  "id": "v15",
+  "text": "Close one station, and the journey stops.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.6
+ },
+ {
+  "id": "v16",
+  "text": "Use Atlas to plan red-team tests, and to see which stations your defences already cover.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.9,
+  "sub": "Use ATLAS to plan red-team tests, and to see which stations your defences already cover.",
+  "asr": "Use ATLAS to plan red-team tests, and to see which stations your defences already cover.",
+  "tail": 4.0
+ }
+]

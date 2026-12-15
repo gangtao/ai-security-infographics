@@ -11,7 +11,14 @@ Six interactive infographics, styled after the Timeplus site (Inter, ink #19171D
 | `mitre-atlas.html` | MITRE ATLAS | data release 2026.11 | full tactic × technique matrix |
 | `maestro.html` | CSA MAESTRO (agentic AI threat modeling) | Feb 2025 (v2 expected Jan 2027) | 7 layers, 50 layer threats, 5 cross-layer threats, 6-step process |
 
-Films: [OWASP Top 10 for LLM Applications 2026, explained in sketchnotes](animations/owasp-llm-top10/), short narrated videos, one per risk.
+Films (short narrated explainers, 720p in the repo, 1080p in [Releases](https://github.com/gangtao/ai-security-infographics/releases)):
+
+- [OWASP Top 10 for LLM Applications 2026, explained in sketchnotes](animations/owasp-llm-top10/), one per risk and a full film.
+- [OWASP Top 10 for Agentic Applications 2026, explained with stick figures](animations/owasp-agentic-top10/), one per risk and a full film.
+- [AI security frameworks, explained](animations/frameworks/): a 1.5–2 minute intro per framework, each in its own style
+  (NIST AI RMF as a whiteboard, NIST AI 600-1 as pictogram motion, ISO/IEC 42001 as an instruction manual, MITRE ATLAS as
+  a transit map, CSA MAESTRO as an exploded teardown). Each framework page has a "Watch the explainer" button, and each
+  card on `index.html` a play icon.
 
 Plain static files: open `index.html`, or serve the folder with any static host (GitHub Pages works as is). No build step.
 

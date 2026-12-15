@@ -1,0 +1,48 @@
+1
+00:00:00,350 --> 00:00:10,519
+AI security frameworks, explained. This one is NIST AI 600-1, the Generative AI Profile.
+
+2
+00:00:10,619 --> 00:00:16,133
+It applies the AI Risk Management Framework to generative AI.
+
+3
+00:00:16,333 --> 00:00:21,551
+It names twelve risks that generative AI creates or makes worse.
+
+4
+00:00:21,951 --> 00:00:36,905
+Some are about what the model says: confabulation, dangerous or hateful content, obscene and abusive content, and help with chemical, biological, radiological or nuclear weapons.
+
+5
+00:00:37,105 --> 00:00:46,379
+Some are about people and society: harmful bias, information integrity, and how humans and AI work together.
+
+6
+00:00:46,479 --> 00:00:51,046
+Two are about data: privacy, and intellectual property.
+
+7
+00:00:51,146 --> 00:01:00,749
+And three are about the system: information security, the value chain of third-party parts, and environmental impact.
+
+8
+00:01:01,249 --> 00:01:06,143
+For these twelve risks, it suggests two hundred and twelve actions.
+
+9
+00:01:06,343 --> 00:01:14,419
+Each action sits under one of the four AI RMF functions. Measure gets the most: seventy-two.
+
+10
+00:01:14,619 --> 00:01:20,267
+And information integrity is the risk with the most actions: seventy-three.
+
+11
+00:01:20,667 --> 00:01:28,885
+Four themes run through them: governance, content provenance, testing before release, and incident disclosure.
+
+12
+00:01:29,285 --> 00:01:34,731
+Twelve risks. Two hundred and twelve actions. One framework underneath.
+

@@ -1,0 +1,89 @@
+[
+ {
+  "id": "v1",
+  "text": "AI security frameworks, explained. This one is NIST AI six hundred dash one, the Generative AI Profile.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.5,
+  "sub": "AI security frameworks, explained. This one is NIST AI 600-1, the Generative AI Profile.",
+  "asr": "AI security frameworks, explained. This one is NIST AI 600-1, the Generative AI Profile."
+ },
+ {
+  "id": "v2",
+  "text": "It applies the AI Risk Management Framework to generative AI.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.6
+ },
+ {
+  "id": "v3",
+  "text": "It names twelve risks that generative AI creates or makes worse.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.7
+ },
+ {
+  "id": "v4",
+  "text": "Some are about what the model says: confabulation, dangerous or hateful content, obscene and abusive content, and help with chemical, biological, radiological or nuclear weapons.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.9
+ },
+ {
+  "id": "v5",
+  "text": "Some are about people and society: harmful bias, information integrity, and how humans and AI work together.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.7
+ },
+ {
+  "id": "v6",
+  "text": "Two are about data: privacy, and intellectual property.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.6
+ },
+ {
+  "id": "v7",
+  "text": "And three are about the system: information security, the value chain of third-party parts, and environmental impact.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.6
+ },
+ {
+  "id": "v8",
+  "text": "For these twelve risks, it suggests two hundred and twelve actions.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 1.0
+ },
+ {
+  "id": "v9",
+  "text": "Each action sits under one of the four AI RMF functions. Measure gets the most: seventy-two.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.7
+ },
+ {
+  "id": "v10",
+  "text": "And information integrity is the risk with the most actions: seventy-three.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.7
+ },
+ {
+  "id": "v11",
+  "text": "Four themes run through them: governance, content provenance, testing before release, and incident disclosure.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.9
+ },
+ {
+  "id": "v12",
+  "text": "Twelve risks. Two hundred and twelve actions. One framework underneath.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.9,
+  "tail": 4.0
+ }
+]

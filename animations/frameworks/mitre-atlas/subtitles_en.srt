@@ -1,0 +1,64 @@
+1
+00:00:00,350 --> 00:00:05,810
+AI security frameworks, explained. This one is MITRE ATLAS.
+
+2
+00:00:05,910 --> 00:00:13,897
+ATLAS maps how real attackers go after AI systems, from real incidents and red-team research.
+
+3
+00:00:14,097 --> 00:00:25,919
+Picture it as a metro map. Sixteen tactics are the stations, from reconnaissance to impact, and two hundred and thirty-five techniques are the ways between them.
+
+4
+00:00:26,419 --> 00:00:34,939
+Let's ride one line. The target: a company's support assistant, which answers from the help pages it has indexed.
+
+5
+00:00:35,239 --> 00:00:41,063
+Reconnaissance. The attacker finds out which pages the assistant indexes.
+
+6
+00:00:41,063 --> 00:00:49,234
+Resource development. They write a page that looks like a normal help article, with instructions hidden inside.
+
+7
+00:00:49,234 --> 00:00:54,788
+Initial access. They get it onto a public page the assistant reads.
+
+8
+00:00:54,888 --> 00:01:04,819
+Execution. A customer asks a question. The assistant pulls in the page and follows the hidden prompt. That is prompt injection.
+
+9
+00:01:04,919 --> 00:01:14,436
+Persistence. The page stays in the index, so it fires again for every customer who asks. That is RAG poisoning.
+
+10
+00:01:14,536 --> 00:01:21,854
+Exfiltration. The assistant uses its email tool to send the customer's account details out.
+
+11
+00:01:21,954 --> 00:01:27,274
+Impact. Real customers are harmed, and so is trust in the company.
+
+12
+00:01:27,974 --> 00:01:33,791
+Now the defences. Each mitigation is a signal that can close a station.
+
+13
+00:01:33,791 --> 00:01:39,542
+Check what gets indexed, and screen retrieved text before the model acts on it.
+
+14
+00:01:39,542 --> 00:01:45,576
+Limit which tools the assistant may call, and ask a person before data leaves.
+
+15
+00:01:45,676 --> 00:01:48,811
+Close one station, and the journey stops.
+
+16
+00:01:49,211 --> 00:01:56,127
+Use ATLAS to plan red-team tests, and to see which stations your defences already cover.
+

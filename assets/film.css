@@ -1,0 +1,22 @@
+/* explainer films: the pulsing play icon, the "Watch" button and the player dialog (owasp.html, the framework pages, index.html) */
+.play{position:relative;flex:none;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--accent);background:var(--bg);color:var(--accent);cursor:pointer;display:inline-grid;place-items:center;padding:0;box-shadow:var(--shadow)}
+.play svg{width:14px;height:14px;margin-left:2px;transition:transform .2s}
+.play::after{content:"";position:absolute;inset:-1.5px;border-radius:50%;border:1.5px solid var(--accent);opacity:0;animation:playpulse 2.8s ease-out infinite;pointer-events:none}
+.play:hover,.play:focus-visible{background:var(--accent-soft)}
+.play:hover svg{transform:scale(1.15) rotate(-6deg)}
+@keyframes playpulse{0%{transform:scale(1);opacity:.55}70%{transform:scale(1.45);opacity:0}100%{opacity:0}}
+.watch{display:inline-flex;align-items:center;gap:8px;border:0;background:none;color:var(--accent);font:500 14px Inter,system-ui,sans-serif;cursor:pointer;padding:0}
+.watch .play{width:28px;height:28px}
+.watch:hover .play{background:var(--accent-soft)}.watch:hover .play svg{transform:scale(1.15) rotate(-6deg)}
+.watch .len{color:var(--muted);font-weight:400}
+.views .watch{margin-left:auto;min-height:38px}
+.views .watch+.dl{margin-left:4px;white-space:nowrap}
+@media(max-width:520px){.views .watch .more,.views .watch .len{display:none}}
+dialog.film{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--bg);color:var(--ink);width:min(960px,94vw,calc((100vh - 110px) * 16 / 9));box-shadow:0 12px 40px rgba(0,0,0,.25)}
+dialog.film::backdrop{background:rgba(17,15,20,.55)}
+dialog.film video{display:block;width:100%;aspect-ratio:16/9;border-radius:8px;background:#000}
+dialog.film .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+dialog.film .bar b{font-weight:600}
+dialog.film .bar button{border:1px solid var(--line);background:var(--bg);border-radius:8px;min-height:36px;padding:0 12px;cursor:pointer;color:var(--ink)}
+dialog.film .bar a{font-size:13px}
+@media (prefers-reduced-motion:reduce){.play::after{animation:none}.play svg{transition:none}.play:hover svg,.watch:hover .play svg{transform:none}}

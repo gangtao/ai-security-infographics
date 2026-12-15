@@ -1,0 +1,26 @@
+AI security frameworks, explained: five intro films
+
+Styles and engines: Lemo-Opuscar by Lemomo (LemoLab), https://github.com/lemomo-ai/lemo-opuscar (commit 439b98a).
+  Whiteboard Explainer (nist-ai-rmf), Pictogram Motion (nist-ai-600-1), Instruction Manual Art (iso-42001),
+  Transit Map (mitre-atlas), Exploded Teardown (csa-maestro).
+  Code (MIT, lib/LICENSE-lemo-opuscar-MIT.txt): the engines copied from or built on each style's demo page
+  (nist-ai-rmf/engine/wb.js, nist-ai-600-1/engine.js, iso-42001/iso.js and rig.js, mitre-atlas/film.js and gl.js),
+  the library's core/lib.js and core/three/post.js loaded at render time, lib/plan.py's timing method, and the mix
+  technique in lib/mix.py. Docs (CC BY-NC 4.0, https://creativecommons.org/licenses/by-nc/4.0/) were followed under the
+  library's additional permission for making one's own films; no library docs are copied here.
+  Changed: the scripts, scenes, the ATLAS network, the MAESTRO device, the manual's poses and pages, and the mix are new.
+Fonts, SIL Open Font License 1.1 (licence next to each font):
+  EMS Tech (single-stroke, after Architects Daughter) and Architects Daughter (Kimberly Geswein), nist-ai-rmf/fonts/
+  Inter Tight and DM Mono, nist-ai-600-1/fonts/
+  Inter (Rasmus Andersson), iso-42001/fonts/, mitre-atlas/fonts/, csa-maestro/fonts/
+  JetBrains Mono, csa-maestro/fonts/
+3D: three.js (MIT), loaded from the Lemo-Opuscar install at render time.
+Voice: Kokoro v1.0 (kokoro-onnx), voice am_michael, speed 0.88, Apache 2.0; each line checked with faster-whisper.
+Music samples (CC0): FreePats project, VS Chamber Orchestra: Community Edition and Versilian Community Sample Library
+  (Versilian Studios). Lead instrument: marimba.
+Foley: synthesized in code (Lemo-Opuscar core/audio/sfx.py and lib/mix.py).
+Logo: the Timeplus logo (lib/timeplus-logo.png) is a trademark of Timeplus, used by Timeplus; not covered by any licence here.
+Topics: NIST AI 100-1 (AI RMF 1.0) and the AI RMF 2.0 draft, NIST AI 600-1 (Generative AI Profile), ISO/IEC 42001:2023,
+  MITRE ATLAS (release 2026.11), CSA MAESTRO. Names and terms are their publishers'. For ISO/IEC 42001 only clause
+  numbers and titles are used, with our own words; no text of the standard is reproduced. The stories are illustrative.
+  No image generation, no stock footage.

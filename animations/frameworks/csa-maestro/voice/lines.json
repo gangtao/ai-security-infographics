@@ -1,0 +1,105 @@
+[
+ {
+  "id": "v1",
+  "text": "AI security frameworks, explained. This one is Maestro, from the Cloud Security Alliance.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.5,
+  "sub": "AI security frameworks, explained. This one is MAESTRO, from the Cloud Security Alliance.",
+  "asr": "AI security frameworks, explained. This one is MAESTRO, from the Cloud Security Alliance."
+ },
+ {
+  "id": "v2",
+  "text": "It's a way to threat-model AI agents.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.6
+ },
+ {
+  "id": "v3",
+  "text": "Take an agent system apart, and you get seven layers.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.7
+ },
+ {
+  "id": "v4",
+  "text": "Layer one, foundation models. Threat: adversarial examples that fool the model.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 1.0
+ },
+ {
+  "id": "v5",
+  "text": "Layer two, data operations. Threat: poisoned data.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.5
+ },
+ {
+  "id": "v6",
+  "text": "Layer three, agent frameworks. Threat: a compromised framework component.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.5
+ },
+ {
+  "id": "v7",
+  "text": "Layer four, deployment and infrastructure. Threat: a tampered container image.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.5
+ },
+ {
+  "id": "v8",
+  "text": "Layer five, evaluation and observability. Threat: manipulated metrics that hide a problem.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.5
+ },
+ {
+  "id": "v9",
+  "text": "Layer six, security and compliance. Threat: getting past the security agents themselves.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.5
+ },
+ {
+  "id": "v10",
+  "text": "Layer seven, the agent ecosystem. Threat: an agent pretending to be a trusted one.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.5
+ },
+ {
+  "id": "v11",
+  "text": "Then Maestro asks the harder question: how does a weakness in one layer travel to another?",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 1.0,
+  "sub": "Then MAESTRO asks the harder question: how does a weakness in one layer travel to another?",
+  "asr": "Then MAESTRO asks the harder question: how does a weakness in one layer travel to another?"
+ },
+ {
+  "id": "v12",
+  "text": "A compromised library in layer three spreads into everything built on top of it.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.6
+ },
+ {
+  "id": "v13",
+  "text": "In all: fifty threats in the layers, five that cross between them, and six steps to work through.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.8
+ },
+ {
+  "id": "v14",
+  "text": "Threat-model layer by layer, then look between the layers.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.9,
+  "tail": 4.0
+ }
+]

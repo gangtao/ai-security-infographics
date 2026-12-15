@@ -1,0 +1,10 @@
+# build outputs and generated files
+/*/out/
+/*/voice/out/
+/*/vo.js
+/*/events.json
+*/build.log
+# 1080p films go to GitHub Releases; only the 720p copies are kept in git
+/*/*.mp4
+!/*/*-720p.mp4
+/*/assets/
