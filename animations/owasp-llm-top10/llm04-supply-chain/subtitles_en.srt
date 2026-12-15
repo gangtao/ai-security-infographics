@@ -1,0 +1,39 @@
+1
+00:00:00,500 --> 00:00:04,163
+This package didn't exist until yesterday.
+
+2
+00:00:04,863 --> 00:00:07,180
+It's called a supply chain attack.
+
+3
+00:00:07,280 --> 00:00:09,525
+Number four on the list.
+
+4
+00:00:10,525 --> 00:00:13,746
+You ask your AI to write a small script.
+
+5
+00:00:13,946 --> 00:00:18,233
+It imports a helper package, with a name it made up.
+
+6
+00:00:18,633 --> 00:00:22,314
+An attacker guessed that name, and published it first.
+
+7
+00:00:22,414 --> 00:00:25,284
+Now their code runs on your machine.
+
+8
+00:00:26,084 --> 00:00:31,148
+The fix: check every package, model and plugin before you use it.
+
+9
+00:00:31,248 --> 00:00:35,562
+Pin the versions, and keep a list of what you depend on.
+
+10
+00:00:36,162 --> 00:00:38,721
+Know where every part came from.

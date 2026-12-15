@@ -1,0 +1,72 @@
+[
+ {
+  "id": "v1",
+  "text": "This bill came from one small request.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.5
+ },
+ {
+  "id": "v2",
+  "text": "It's called unbounded consumption.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 1.3
+ },
+ {
+  "id": "v3",
+  "text": "Number six on the list, up from number ten.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.35
+ },
+ {
+  "id": "v4",
+  "text": "You ask an AI agent to fix a broken report.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 1.6
+ },
+ {
+  "id": "v5",
+  "text": "One of its tools fails, so it tries again.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.8
+ },
+ {
+  "id": "v6",
+  "text": "And again, all night, with nobody counting.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 1.0
+ },
+ {
+  "id": "v7",
+  "text": "By morning, the month's budget is gone.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.6
+ },
+ {
+  "id": "v8",
+  "text": "The fix: set limits on calls, time and cost.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 1.4
+ },
+ {
+  "id": "v9",
+  "text": "And get an alert when usage spikes.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.5
+ },
+ {
+  "id": "v10",
+  "text": "Every loop needs a way out.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 1.2
+ }
+]

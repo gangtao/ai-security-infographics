@@ -1,0 +1,72 @@
+[
+ {
+  "id": "v1",
+  "text": "This package didn't exist until yesterday.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.5
+ },
+ {
+  "id": "v2",
+  "text": "It's called a supply chain attack.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 1.3
+ },
+ {
+  "id": "v3",
+  "text": "Number four on the list.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.35
+ },
+ {
+  "id": "v4",
+  "text": "You ask your AI to write a small script.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 1.6
+ },
+ {
+  "id": "v5",
+  "text": "It imports a helper package, with a name it made up.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.8
+ },
+ {
+  "id": "v6",
+  "text": "An attacker guessed that name, and published it first.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 1.0
+ },
+ {
+  "id": "v7",
+  "text": "Now their code runs on your machine.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.6
+ },
+ {
+  "id": "v8",
+  "text": "The fix: check every package, model and plugin before you use it.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 1.4
+ },
+ {
+  "id": "v9",
+  "text": "Pin the versions, and keep a list of what you depend on.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.5
+ },
+ {
+  "id": "v10",
+  "text": "Know where every part came from.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 1.2
+ }
+]

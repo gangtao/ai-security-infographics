@@ -1,0 +1,72 @@
+[
+ {
+  "id": "v1",
+  "text": "This salary list is for HR only.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.5
+ },
+ {
+  "id": "v2",
+  "text": "It's called sensitive information disclosure.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 1.3
+ },
+ {
+  "id": "v3",
+  "text": "Number two on the list of risks for AI apps.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.35
+ },
+ {
+  "id": "v4",
+  "text": "You ask the company AI assistant a simple question.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 1.6
+ },
+ {
+  "id": "v5",
+  "text": "To answer, it searches every file it can reach.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.8
+ },
+ {
+  "id": "v6",
+  "text": "Including files you should never see.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 1.0
+ },
+ {
+  "id": "v7",
+  "text": "Everyone's pay ends up in the reply.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.6
+ },
+ {
+  "id": "v8",
+  "text": "The fix: check your own access before the AI reads a file.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 1.4
+ },
+ {
+  "id": "v9",
+  "text": "And keep secrets out of its answers and logs.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.5
+ },
+ {
+  "id": "v10",
+  "text": "If you can't open a file, your AI shouldn't either.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 1.2
+ }
+]

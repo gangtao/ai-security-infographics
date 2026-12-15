@@ -1,0 +1,72 @@
+[
+ {
+  "id": "v1",
+  "text": "This AI was handed every key in the building.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.5
+ },
+ {
+  "id": "v2",
+  "text": "It's called excessive agency.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 1.3
+ },
+ {
+  "id": "v3",
+  "text": "Number three on the list, up from number six.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.35
+ },
+ {
+  "id": "v4",
+  "text": "You ask your AI assistant to tidy up your inbox.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 1.6
+ },
+ {
+  "id": "v5",
+  "text": "It only needed to read and sort.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.8
+ },
+ {
+  "id": "v6",
+  "text": "But it can also delete, so it does.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 1.0
+ },
+ {
+  "id": "v7",
+  "text": "A year of email, gone in seconds.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.6
+ },
+ {
+  "id": "v8",
+  "text": "The fix: give it only the tools the job needs.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 1.4
+ },
+ {
+  "id": "v9",
+  "text": "And ask a person before anything big.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.5
+ },
+ {
+  "id": "v10",
+  "text": "Hand over one key, not the whole ring.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 1.2
+ }
+]

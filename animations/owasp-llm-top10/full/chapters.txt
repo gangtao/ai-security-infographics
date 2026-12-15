@@ -1,0 +1,12 @@
+0:00  intro
+0:16  llm01-prompt-injection
+0:54  llm02-sensitive-information-disclosure
+1:37  llm03-excessive-agency
+2:14  llm04-supply-chain
+2:55  llm05-data-and-model-poisoning
+3:34  llm06-unbounded-consumption
+4:11  llm07-misinformation
+4:51  llm08-hidden-context-exposure
+5:35  llm09-vector-and-embedding-weaknesses
+6:15  llm10-improper-output-handling
+6:57  outro

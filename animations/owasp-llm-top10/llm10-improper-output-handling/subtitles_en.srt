@@ -1,0 +1,39 @@
+1
+00:00:00,500 --> 00:00:05,674
+This command was written by an AI, and run without a second look.
+
+2
+00:00:06,374 --> 00:00:08,920
+It's called improper output handling.
+
+3
+00:00:09,020 --> 00:00:11,290
+Number ten on the list.
+
+4
+00:00:12,290 --> 00:00:17,659
+Your app asks the AI to turn a question into a database query.
+
+5
+00:00:17,859 --> 00:00:20,698
+Then it runs whatever comes back.
+
+6
+00:00:21,098 --> 00:00:25,512
+A tricky question makes the AI write a delete command.
+
+7
+00:00:25,612 --> 00:00:28,458
+And the whole customer table is gone.
+
+8
+00:00:29,258 --> 00:00:33,650
+The fix: treat AI output like any untrusted input.
+
+9
+00:00:33,750 --> 00:00:37,402
+Check it, limit it, and run it in a safe box.
+
+10
+00:00:38,002 --> 00:00:40,313
+Read it before you run it.

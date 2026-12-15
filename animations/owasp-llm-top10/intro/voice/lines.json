@@ -1,0 +1,25 @@
+[
+ {
+  "id": "v1",
+  "text": "AI apps tend to go wrong in the same ten ways.",
+  "pause": 0.5,
+  "voice": "am_michael",
+  "speed": 0.88
+ },
+ {
+  "id": "v2",
+  "text": "This is the Oh-wasp Top 10 for LLM Applications, 2026.",
+  "pause": 0.6,
+  "voice": "am_michael",
+  "speed": 0.88,
+  "sub": "This is the OWASP Top 10 for LLM Applications, 2026.",
+  "asr": "This is the OWASP Top 10 for LLM Applications, 2026."
+ },
+ {
+  "id": "v3",
+  "text": "One short story for each risk, and the fix.",
+  "pause": 0.8,
+  "voice": "am_michael",
+  "speed": 0.88
+ }
+]

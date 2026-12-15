@@ -1,0 +1,37 @@
+[
+ {
+  "id": "v1",
+  "text": "Ten risks, and most of the fixes come down to three habits.",
+  "pause": 0.6,
+  "voice": "am_michael",
+  "speed": 0.88
+ },
+ {
+  "id": "v2",
+  "text": "Treat what the AI reads as data, not orders.",
+  "pause": 0.8,
+  "voice": "am_michael",
+  "speed": 0.88
+ },
+ {
+  "id": "v3",
+  "text": "Give it only the access and tools it needs.",
+  "pause": 0.6,
+  "voice": "am_michael",
+  "speed": 0.88
+ },
+ {
+  "id": "v4",
+  "text": "And check what comes out, before anyone acts on it.",
+  "pause": 0.6,
+  "voice": "am_michael",
+  "speed": 0.88
+ },
+ {
+  "id": "v5",
+  "text": "Build AI you can trust.",
+  "pause": 1.0,
+  "voice": "am_michael",
+  "speed": 0.88
+ }
+]

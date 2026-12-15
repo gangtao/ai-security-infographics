@@ -1,0 +1,39 @@
+1
+00:00:00,500 --> 00:00:03,546
+This bill came from one small request.
+
+2
+00:00:04,246 --> 00:00:06,817
+It's called unbounded consumption.
+
+3
+00:00:06,917 --> 00:00:10,256
+Number six on the list, up from number ten.
+
+4
+00:00:11,256 --> 00:00:15,468
+You ask an AI agent to fix a broken report.
+
+5
+00:00:15,668 --> 00:00:18,998
+One of its tools fails, so it tries again.
+
+6
+00:00:19,398 --> 00:00:22,760
+And again, all night, with nobody counting.
+
+7
+00:00:22,860 --> 00:00:25,970
+By morning, the month's budget is gone.
+
+8
+00:00:26,770 --> 00:00:30,387
+The fix: set limits on calls, time and cost.
+
+9
+00:00:30,487 --> 00:00:33,192
+And get an alert when usage spikes.
+
+10
+00:00:33,792 --> 00:00:36,191
+Every loop needs a way out.

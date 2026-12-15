@@ -29,6 +29,25 @@ svg.links path.off{opacity:.25}
 .principles div{border-top:2px solid var(--line);padding-top:10px;font-size:14px;color:var(--muted)}
 .principles b{display:block;color:var(--ink);font-size:15px;margin-bottom:2px}
 @media(max-width:760px){.map{grid-template-columns:minmax(0,1fr)}.map .gap,svg.links{display:none}.col.asi{margin-top:24px}.col .sub{min-height:0}}
+/* explainer films: a small pulsing play icon per LLM row, and a player dialog */
+.list li.has-film{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:center}
+.play{position:relative;flex:none;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--accent);background:var(--bg);color:var(--accent);cursor:pointer;display:inline-grid;place-items:center;padding:0;box-shadow:var(--shadow)}
+.play svg{width:14px;height:14px;margin-left:2px;transition:transform .2s}
+.play::after{content:"";position:absolute;inset:-1.5px;border-radius:50%;border:1.5px solid var(--accent);opacity:0;animation:playpulse 2.8s ease-out infinite;pointer-events:none}
+.play:hover,.play:focus-visible{background:var(--accent-soft)}
+.play:hover svg{transform:scale(1.15) rotate(-6deg)}
+.list li:nth-child(2n) .play::after{animation-delay:.7s}.list li:nth-child(3n) .play::after{animation-delay:1.4s}
+@keyframes playpulse{0%{transform:scale(1);opacity:.55}70%{transform:scale(1.45);opacity:0}100%{opacity:0}}
+.col h2 .watch{margin-left:10px;vertical-align:middle;display:inline-flex;align-items:center;gap:8px;border:0;background:none;color:var(--accent);font:500 14px Inter,system-ui,sans-serif;cursor:pointer;padding:0}
+.col h2 .watch .play{width:28px;height:28px}
+dialog.film{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--bg);color:var(--ink);width:min(960px,94vw,calc((100vh - 110px) * 16 / 9));box-shadow:0 12px 40px rgba(0,0,0,.25)}
+dialog.film::backdrop{background:rgba(17,15,20,.55)}
+dialog.film video{display:block;width:100%;aspect-ratio:16/9;border-radius:8px;background:#000}
+dialog.film .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+dialog.film .bar b{font-weight:600}
+dialog.film .bar button{border:1px solid var(--line);background:var(--bg);border-radius:8px;min-height:36px;padding:0 12px;cursor:pointer;color:var(--ink)}
+dialog.film .bar a{font-size:13px}
+@media (prefers-reduced-motion:reduce){.play::after{animation:none}.play svg{transition:none}.play:hover svg{transform:none}}
 </style>
 </head>
 <body>
@@ -53,7 +72,7 @@ svg.links path.off{opacity:.25}
 <div>
 <div class="map" id="map">
 <svg class="links" id="links" aria-hidden="true"></svg>
-<section class="col llm"><h2>LLM Applications 2026</h2><p class="sub">Rank change shown against the 2025 list</p><ul class="list" id="llm"></ul></section>
+<section class="col llm"><h2>LLM Applications 2026<button class="watch" data-play="full" aria-label="Watch the full film: all ten LLM risks explained" title="Watch the full film (about 7 minutes)"><span class="play" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M3 1.5 12 7 3 12.5Z" fill="currentColor"/></svg></span>Watch the full film</button></h2><p class="sub">Rank change shown against the 2025 list</p><ul class="list" id="llm"></ul></section>
 <div class="gap"></div>
 <section class="col asi"><h2>Agentic Applications 2026</h2><p class="sub">ASI = Agentic Security Issue</p><ul class="list" id="asi"></ul></section>
 </div>
@@ -65,6 +84,7 @@ svg.links path.off{opacity:.25}
 </div>
 <aside class="panel" id="panel" aria-live="polite"></aside>
 </div></main>
+<dialog class="film" id="film" aria-label="Explainer film"><div class="bar"><b id="film-t"></b><span><a id="film-dl" href="#">MP4</a> &nbsp;<button id="film-x">Close</button></span></div><video id="film-v" controls playsinline preload="none"></video></dialog>
 
 <footer class="band foot"><div class="wrap">
 Sources, checked 12 Dec 2026:
@@ -189,7 +209,11 @@ const {esc, $, $$} = U;
 
 const chg = x => { const d = x.was - LLM.indexOf(x) - 1; return d > 0 ? `<span class="chg up">up ${d} from #${x.was}</span>` : d < 0 ? `<span class="chg">down ${-d} from #${x.was}</span>` : (x.id === 'LLM08' ? '<span class="chg">renamed</span>' : '<span class="chg">same rank</span>'); };
 const tile = (x, extra = '') => `<li><button class="tile fade" data-id="${x.id}" aria-pressed="false"><span class="id">${x.id}</span><span class="nm">${esc(x.n)}</span>${extra}</button></li>`;
-$('#llm').innerHTML = LLM.map(x => tile(x, chg(x))).join('');
+const FILM = 'animations/owasp-llm-top10/';
+const SLUG = {LLM01:'prompt-injection',LLM02:'sensitive-information-disclosure',LLM03:'excessive-agency',LLM04:'supply-chain',LLM05:'data-and-model-poisoning',LLM06:'unbounded-consumption',LLM07:'misinformation',LLM08:'hidden-context-exposure',LLM09:'vector-and-embedding-weaknesses',LLM10:'improper-output-handling'};
+const filmSrc = id => id === 'full' ? FILM + 'full/owasp-llm-top10-2026-720p.mp4' : `${FILM}${id.toLowerCase()}-${SLUG[id]}/${id.toLowerCase()}-${SLUG[id]}-720p.mp4`;
+const playBtn = x => `<button class="play" data-play="${x.id}" aria-label="Watch the ${x.id} explainer" title="Watch the ${x.id} explainer (about 40 s)"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5 12 7 3 12.5Z" fill="currentColor"/></svg></button>`;
+$('#llm').innerHTML = LLM.map(x => tile(x, chg(x)).replace('<li>', '<li class="has-film">' + playBtn(x))).join('');
 $('#asi').innerHTML = ASI.map(x => tile(x, `<span class="chg">${x.rel.length} link${x.rel.length > 1 ? 's' : ''}</span>`)).join('');
 
 const svg = $('#links'), map = $('#map');
@@ -220,11 +244,22 @@ function show(id) {
     return;
   }
   P.innerHTML = `<p class="kicker">${x.k === 'llm' ? 'OWASP Top 10 for LLM Applications 2026' : 'OWASP Top 10 for Agentic Applications 2026'}</p>
-  <h2>${x.id} ${esc(x.n)}</h2><p>${esc(x.d)}</p>${x.s ? `<p class="muted">${esc(x.s)}</p>` : ''}
+  <h2>${x.id} ${esc(x.n)}</h2>${x.k === 'llm' ? `<p><button class="watch" data-play="${x.id}" style="display:inline-flex;align-items:center;gap:8px;border:0;background:none;color:var(--accent);font:500 14px Inter,system-ui,sans-serif;cursor:pointer;padding:0"><span class="play" aria-hidden="true" style="width:28px;height:28px"><svg viewBox="0 0 14 14"><path d="M3 1.5 12 7 3 12.5Z" fill="currentColor"/></svg></span>Watch the explainer (about 40 s)</button></p>` : ''}<p>${esc(x.d)}</p>${x.s ? `<p class="muted">${esc(x.s)}</p>` : ''}
   ${list('What it looks like', x.ex)}${list('What to do', x.m)}
   <h3>${x.k === 'llm' ? 'Related agentic risks' : 'Related LLM risks'}</h3><div class="links">${x.rel.map(i => `<button data-go="${i}">${i} ${esc(byId[i].n)}</button>`).join('') || '<span class="muted">None</span>'}</div>`;
 }
+const dlg = $('#film'), vid = $('#film-v');
+function play(id) {
+  const x = byId[id];
+  $('#film-t').textContent = id === 'full' ? 'OWASP Top 10 for LLM Applications 2026, all ten explained' : `${id} ${x.n}`;
+  vid.src = filmSrc(id); $('#film-dl').href = vid.src;
+  dlg.showModal(); vid.play().catch(() => {});
+}
+$('#film-x').addEventListener('click', () => dlg.close());
+dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+dlg.addEventListener('close', () => { if (dlg.open) return; vid.pause(); vid.removeAttribute('src'); vid.load(); });
 document.addEventListener('click', e => {
+  const p = e.target.closest('[data-play]'); if (p) { play(p.dataset.play); return; }
   const t = e.target.closest('[data-id],[data-go]'); if (!t) return;
   const id = t.dataset.id || t.dataset.go;
   U.pick(sel === id && t.dataset.id ? '' : id);

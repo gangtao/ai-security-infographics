@@ -1,0 +1,39 @@
+1
+00:00:00,500 --> 00:00:03,942
+This contract belongs to another company.
+
+2
+00:00:04,642 --> 00:00:07,855
+It's called vector and embedding weaknesses.
+
+3
+00:00:07,955 --> 00:00:10,168
+Number nine on the list.
+
+4
+00:00:11,168 --> 00:00:14,551
+Two companies share one AI search service.
+
+5
+00:00:14,751 --> 00:00:19,075
+Their documents sit in the same index, stored by meaning.
+
+6
+00:00:19,475 --> 00:00:22,843
+Your question lands close to their contract.
+
+7
+00:00:22,943 --> 00:00:26,387
+So their private prices show up in your answer.
+
+8
+00:00:27,187 --> 00:00:31,265
+The fix: keep each customer's data in its own space.
+
+9
+00:00:31,365 --> 00:00:34,808
+And filter every result by who is asking.
+
+10
+00:00:35,408 --> 00:00:38,765
+Close in meaning is not permission to see.

@@ -81,7 +81,7 @@ async function boot() {
   const LINES = await (await fetch('voice/lines.json')).json(), DURS = await (await fetch('voice/out/dur.json')).json();
   SUBS = TLJ.vo.map(([id, t0], i) => { const L = LINES.find(l => l.id === id), nx = TLJ.vo[i + 1];
     return { id, text: L.sub || L.text, c0: t0, c1: Math.min(nx ? nx[1] - 0.1 : 1e9, Math.max(t0 + 1.8, t0 + DURS[id] + 0.6)) }; });
-  window.SUBS = SUBS;
+  window.SUBS = SUBS; window.TLJ = TLJ; window.VDUR = DURS;
   LOGO = new Image(); LOGO.src = 'assets/timeplus-logo.png'; await LOGO.decode();
   makeGrain(); buildPage();
   window.EV = EL.filter(e => e.kind !== 'fill').map(e => { const c = cam(e.t0 + e.d / 2), x = toScreen(c, e.wx, 0)[0]; return { t: +e.t0.toFixed(4), type: e.kind, d: +e.d.toFixed(4), pan: +clamp((x / W) * 2 - 1, -1, 1).toFixed(3) }; });

@@ -1,0 +1,72 @@
+[
+ {
+  "id": "v1",
+  "text": "This court case does not exist.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.5
+ },
+ {
+  "id": "v2",
+  "text": "It's called misinformation.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 1.3
+ },
+ {
+  "id": "v3",
+  "text": "Number seven on the list.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.35
+ },
+ {
+  "id": "v4",
+  "text": "A lawyer asks an AI for cases that support an argument.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 1.6
+ },
+ {
+  "id": "v5",
+  "text": "It answers fast, with names, dates and quotes.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.8
+ },
+ {
+  "id": "v6",
+  "text": "But it made some of them up, and sounds just as sure.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 1.0
+ },
+ {
+  "id": "v7",
+  "text": "The lawyer files them, and the judge checks.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.6
+ },
+ {
+  "id": "v8",
+  "text": "The fix: ground answers in real sources, and show them.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 1.4
+ },
+ {
+  "id": "v9",
+  "text": "And have a person check before it matters.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.5
+ },
+ {
+  "id": "v10",
+  "text": "Confident is not the same as correct.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 1.2
+ }
+]

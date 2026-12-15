@@ -1,0 +1,39 @@
+1
+00:00:00,500 --> 00:00:04,565
+Behind this chatbot sits a hidden set of instructions.
+
+2
+00:00:05,265 --> 00:00:07,885
+It's called hidden context exposure.
+
+3
+00:00:07,985 --> 00:00:11,784
+Number eight, renamed from system prompt leakage.
+
+4
+00:00:12,784 --> 00:00:16,955
+A user asks the bot to repeat everything it was told.
+
+5
+00:00:17,155 --> 00:00:20,748
+It prints its instructions, word for word.
+
+6
+00:00:21,148 --> 00:00:24,764
+Including an internal address and a secret key.
+
+7
+00:00:24,864 --> 00:00:28,685
+Now an attacker knows exactly where to knock.
+
+8
+00:00:29,485 --> 00:00:33,829
+The fix: keep secrets and access rules out of the prompt.
+
+9
+00:00:33,929 --> 00:00:36,993
+And enforce the rules outside the model.
+
+10
+00:00:37,593 --> 00:00:42,179
+Assume anything the AI can see, users can see too.

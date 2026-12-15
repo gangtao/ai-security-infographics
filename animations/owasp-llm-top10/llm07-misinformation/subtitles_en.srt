@@ -1,0 +1,39 @@
+1
+00:00:00,500 --> 00:00:03,093
+This court case does not exist.
+
+2
+00:00:03,793 --> 00:00:05,784
+It's called misinformation.
+
+3
+00:00:05,884 --> 00:00:08,152
+Number seven on the list.
+
+4
+00:00:09,152 --> 00:00:14,259
+A lawyer asks an AI for cases that support an argument.
+
+5
+00:00:14,459 --> 00:00:18,244
+It answers fast, with names, dates and quotes.
+
+6
+00:00:18,644 --> 00:00:22,249
+But it made some of them up, and sounds just as sure.
+
+7
+00:00:22,349 --> 00:00:25,773
+The lawyer files them, and the judge checks.
+
+8
+00:00:26,573 --> 00:00:30,972
+The fix: ground answers in real sources, and show them.
+
+9
+00:00:31,072 --> 00:00:34,138
+And have a person check before it matters.
+
+10
+00:00:34,738 --> 00:00:37,941
+Confident is not the same as correct.

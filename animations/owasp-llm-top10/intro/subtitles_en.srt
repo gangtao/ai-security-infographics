@@ -1,0 +1,11 @@
+1
+00:00:00,500 --> 00:00:04,185
+AI apps tend to go wrong in the same ten ways.
+
+2
+00:00:04,285 --> 00:00:10,838
+This is the OWASP Top 10 for LLM Applications, 2026.
+
+3
+00:00:11,038 --> 00:00:14,517
+One short story for each risk, and the fix.

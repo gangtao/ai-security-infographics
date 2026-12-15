@@ -1,0 +1,19 @@
+1
+00:00:00,600 --> 00:00:05,305
+Ten risks, and most of the fixes come down to three habits.
+
+2
+00:00:05,505 --> 00:00:09,482
+Treat what the AI reads as data, not orders.
+
+3
+00:00:09,582 --> 00:00:12,914
+Give it only the access and tools it needs.
+
+4
+00:00:13,014 --> 00:00:16,962
+And check what comes out, before anyone acts on it.
+
+5
+00:00:17,362 --> 00:00:19,830
+Build AI you can trust.

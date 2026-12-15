@@ -1,0 +1,39 @@
+1
+00:00:00,500 --> 00:00:04,179
+Someone slipped this page into the AI's library.
+
+2
+00:00:04,879 --> 00:00:07,708
+It's called data and model poisoning.
+
+3
+00:00:07,808 --> 00:00:10,121
+Number five on the list.
+
+4
+00:00:11,121 --> 00:00:14,911
+You ask the help bot how to reset your password.
+
+5
+00:00:15,111 --> 00:00:19,029
+It looks the answer up in its library of documents.
+
+6
+00:00:19,429 --> 00:00:22,259
+And the planted page comes up first.
+
+7
+00:00:22,359 --> 00:00:25,760
+It sends you straight to a fake login page.
+
+8
+00:00:26,560 --> 00:00:30,670
+The fix: check where training and library data comes from.
+
+9
+00:00:30,770 --> 00:00:33,329
+And control who can add to it.
+
+10
+00:00:33,929 --> 00:00:37,547
+An AI is only as good as what it learned.

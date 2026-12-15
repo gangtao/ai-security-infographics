@@ -1,0 +1,39 @@
+1
+00:00:00,500 --> 00:00:03,722
+This salary list is for HR only.
+
+2
+00:00:04,422 --> 00:00:07,717
+It's called sensitive information disclosure.
+
+3
+00:00:07,817 --> 00:00:11,421
+Number two on the list of risks for AI apps.
+
+4
+00:00:12,421 --> 00:00:16,858
+You ask the company AI assistant a simple question.
+
+5
+00:00:17,058 --> 00:00:20,944
+To answer, it searches every file it can reach.
+
+6
+00:00:21,344 --> 00:00:24,133
+Including files you should never see.
+
+7
+00:00:24,233 --> 00:00:27,159
+Everyone's pay ends up in the reply.
+
+8
+00:00:27,959 --> 00:00:32,571
+The fix: check your own access before the AI reads a file.
+
+9
+00:00:32,671 --> 00:00:36,071
+And keep secrets out of its answers and logs.
+
+10
+00:00:36,671 --> 00:00:40,635
+If you can't open a file, your AI shouldn't either.

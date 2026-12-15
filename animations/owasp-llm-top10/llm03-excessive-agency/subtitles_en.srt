@@ -1,0 +1,39 @@
+1
+00:00:00,500 --> 00:00:04,051
+This AI was handed every key in the building.
+
+2
+00:00:04,751 --> 00:00:06,987
+It's called excessive agency.
+
+3
+00:00:07,087 --> 00:00:10,624
+Number three on the list, up from number six.
+
+4
+00:00:11,624 --> 00:00:15,672
+You ask your AI assistant to tidy up your inbox.
+
+5
+00:00:15,872 --> 00:00:18,625
+It only needed to read and sort.
+
+6
+00:00:19,025 --> 00:00:21,662
+But it can also delete, so it does.
+
+7
+00:00:21,762 --> 00:00:24,540
+A year of email, gone in seconds.
+
+8
+00:00:25,340 --> 00:00:29,196
+The fix: give it only the tools the job needs.
+
+9
+00:00:29,296 --> 00:00:32,274
+And ask a person before anything big.
+
+10
+00:00:32,874 --> 00:00:35,967
+Hand over one key, not the whole ring.
