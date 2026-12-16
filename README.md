@@ -53,3 +53,4 @@ Not built yet. Versions not re-checked; confirm before adding one.
 | OWASP AI Exchange / AIVSS | Knowledge base, scoring | OWASP's AI security knowledge base and a vulnerability scoring system for AI and agents |
 | NIST Cyber AI Profile | Profile | Applies NIST CSF 2.0 to AI (draft) |
 | ISO/IEC 23894 and ISO/IEC 42005 | Guidance standards | AI risk management guidance and AI system impact assessment, companions to ISO/IEC 42001 |
+| [ISECOM OSSTMM 4](https://www.isecom.org/osstmm.html), Facet 11: AI Security Testing | Security testing methodology | How to test the operational security of models, agents and retrieval-augmented systems (prompt and context surfaces, training-data provenance, retrieval, agent actions; prompt injection, jailbreaks, tool misuse), plus 15 trust controls for AI agents. Released in parts ("facets"); Facet 1 is version 4.0.6 of 1 Dec 2026, some facets are early access for ISECOM members. Checked 16 Dec 2026 |
