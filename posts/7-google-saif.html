@@ -1,0 +1,38 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Inter;src:url(../animations/frameworks/iso-42001/fonts/Inter.ttf);font-weight:100 900}
+*{font-optical-sizing:none}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1350px;background:#f7f6f6;color:#19171d;font-family:Inter,sans-serif}
+.post{position:relative;width:1080px;height:1350px;padding:56px 60px 0;display:flex;flex-direction:column}
+.eye{font-size:21px;letter-spacing:.12em;color:#6b6870;font-weight:600;text-transform:uppercase}
+h1{font-size:54px;line-height:1.08;font-weight:800;letter-spacing:-.025em;margin-top:14px}
+h1 em{font-style:normal;color:#d53f8c}
+main{flex:1;margin-top:34px;position:relative;min-height:0}
+.band{background:#231f2b;color:#fff;border-radius:6px;padding:26px 36px;margin-top:22px}
+.band b{display:block;font-size:33px;font-weight:700;letter-spacing:-.01em;line-height:1.2}
+.band b em{font-style:normal;color:#f472b6}
+.band span{display:block;font-size:22px;color:#c9c6cf;margin-top:6px}
+footer{height:96px;display:flex;align-items:center;justify-content:space-between;font-size:17px;color:#6b6870;gap:20px}
+footer img{height:36px}
+.cap{font-size:17px;letter-spacing:.1em;font-weight:700;text-transform:uppercase;color:#6b6870}
+.cap.p{color:#d53f8c}
+.box{background:#ededed;border:2px solid #cfcdd0;border-radius:6px}
+.box.p{background:#fff;border:3px solid #d53f8c}
+.row{background:#fff;border:2px solid #dedcdf;border-radius:5px}
+.lg{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.ld{display:flex;gap:18px;font-size:15px;font-weight:600;color:#6b6870}.ld span{display:flex;align-items:center;gap:6px}
+.wc,.wu{display:inline-block;width:10px;height:10px;border-radius:50%;background:#d53f8c}.wu{background:#19171d}
+.fl{display:grid;gap:8px}.ar{display:grid;grid-template-columns:200px 1fr;gap:10px;background:#ededed;border-radius:6px;padding:10px}
+.ah b{display:block;font-size:22px;font-weight:800;margin-bottom:6px}.cp{display:flex;flex-direction:column;gap:2px}.cp span{font-size:12.5px;color:#6b6870;line-height:1.25}
+.rs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;align-content:start}.rc{background:#fff;border:2px solid #dedcdf;border-radius:5px;padding:8px 10px}
+.rn{font-size:17px;font-weight:700;line-height:1.2;display:flex;gap:7px;align-items:baseline}.rn .w{display:inline-flex;gap:2px;flex:none}.rn .w i{width:9px;height:9px}
+.rx{font-size:13px;color:#8a878c;margin-top:3px}
+.ag{margin-top:10px;background:#231f2b;color:#fff;border-radius:6px;padding:12px 14px;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-items:center}
+.ag .cap{color:#f472b6}.ap{display:flex;gap:6px}.ap span{font-size:15px;font-weight:600;border:1.5px solid #4b4555;border-radius:5px;padding:5px 9px}.an{grid-column:1/-1;font-size:15px;color:#c9c6cf}
+.cgs{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:8px}.cg{background:#fff;border:2px solid #dedcdf;border-radius:5px;padding:8px 10px;font-size:15px;font-weight:600}.cg b{display:block;font-size:26px;font-weight:800;color:#d53f8c;line-height:1.1}
+.cg.all{background:#ededed}</style></head><body><div class="post">
+<p class="eye">AI security frameworks · Google SAIF · Dec 2026</p><h1>Google SAIF: 15 AI risks,<br><em>mapped to where they get in.</em></h1><main><div class="lg"><p class="cap">Where each risk gets in · from data to the product</p><div class="ld"><span><i class="wc"></i>model creators</span><span><i class="wu"></i>model consumers</span></div></div>
+<div class="fl"><div class="ar"><div class="ah"><b>Data</b><div class="cp"><span>Data Sources</span><span>Data Filtering and Processing</span><span>Training Data</span></div></div><div class="rs"><div class="rc"><p class="rn"><b class="w"><i class="wc"></i></b>Data Poisoning</p><p class="rx">5 controls</p></div><div class="rc"><p class="rn"><b class="w"><i class="wc"></i></b>Unauthorized Training Data</p><p class="rx">2 controls</p></div><div class="rc"><p class="rn"><b class="w"><i class="wc"></i></b>Excessive Data Handling</p><p class="rx">2 controls</p></div></div></div><div class="ar"><div class="ah"><b>Infrastructure</b><div class="cp"><span>Model Frameworks and Code</span><span>Training, Tuning, and Evaluation</span><span>Data and Model Storage</span><span>Model Serving</span></div></div><div class="rs"><div class="rc"><p class="rn"><b class="w"><i class="wc"></i></b>Model Source Tampering</p><p class="rx">4 controls</p></div><div class="rc"><p class="rn"><b class="w"><i class="wc"></i><i class="wu"></i></b>Model Exfiltration</p><p class="rx">3 controls</p></div><div class="rc"><p class="rn"><b class="w"><i class="wc"></i><i class="wu"></i></b>Model Deployment Tampering</p><p class="rx">1 control</p></div></div></div><div class="ar"><div class="ah"><b>Model</b><div class="cp"><span>The Model</span><span>Input Handling</span><span>Output Handling</span></div></div><div class="rs"><div class="rc"><p class="rn"><b class="w"><i class="wc"></i><i class="wu"></i></b>Prompt Injection</p><p class="rx">3 controls</p></div><div class="rc"><p class="rn"><b class="w"><i class="wc"></i><i class="wu"></i></b>Model Evasion</p><p class="rx">1 control</p></div><div class="rc"><p class="rn"><b class="w"><i class="wc"></i><i class="wu"></i></b>Sensitive Data Disclosure</p><p class="rx">8 controls</p></div><div class="rc"><p class="rn"><b class="w"><i class="wc"></i><i class="wu"></i></b>Inferred Sensitive Data</p><p class="rx">3 controls</p></div><div class="rc"><p class="rn"><b class="w"><i class="wu"></i></b>Insecure Model Output</p><p class="rx">1 control</p></div></div></div><div class="ar"><div class="ah"><b>Application</b><div class="cp"><span>Application</span><span>Agent</span></div></div><div class="rs"><div class="rc"><p class="rn"><b class="w"><i class="wu"></i></b>Denial of ML Service</p><p class="rx">1 control</p></div><div class="rc"><p class="rn"><b class="w"><i class="wu"></i></b>Model Reverse Engineering</p><p class="rx">1 control</p></div><div class="rc"><p class="rn"><b class="w"><i class="wu"></i></b>Insecure Integrated Component</p><p class="rx">1 control</p></div><div class="rc"><p class="rn"><b class="w"><i class="wu"></i></b>Rogue Actions</p><p class="rx">4 controls</p></div></div></div></div>
+<div class="ag"><p class="cap p">Agent extension</p><div class="ap"><span>Application &amp; Perception</span><span>Reasoning core</span><span>Orchestration</span><span>Response rendering</span></div><p class="an">+ 3 agent controls: user control, permissions, observability</p></div>
+<p class="cap" style="margin-top:14px">24 controls · assurance and governance apply to every risk</p><div class="cgs"><div class="cg"><b>4</b>Data</div><div class="cg"><b>4</b>Infrastructure</div><div class="cg"><b>3</b>Model</div><div class="cg"><b>5</b>Application</div><div class="cg all"><b>4</b>Assurance</div><div class="cg all"><b>4</b>Governance</div></div></main>
+<div class="band"><b>Every risk has a <em>place</em> and an <em>owner</em>.</b><span>Model creators can fix 4 alone, consumers 5; the other 6 need both sides.</span></div>
+<footer><span>Source: Google, SAIF risk map (saif.google), checked 16 Dec 2026. Names are Google's.</span><img src="logo.png" alt="timeplus"></footer></div></body></html>

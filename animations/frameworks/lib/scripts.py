@@ -1,4 +1,4 @@
-"""All five narrations. Each line: (text, pause before, optional subtitle/asr text). Writes <film>/voice/lines.json if changed."""
+"""All six narrations. Each line: (text, pause before, optional subtitle/asr text). Writes <film>/voice/lines.json if changed."""
 import json, os
 H = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 INTRO = 'AI security frameworks, explained.'
@@ -20,6 +20,23 @@ F = {
  ('Limit which tools the assistant may call, and ask a person before data leaves.', .5),
  ('Close one station, and the journey stops.', .6),
  ('Use Atlas to plan red-team tests, and to see which stations your defences already cover.', .9, 'Use ATLAS to plan red-team tests, and to see which stations your defences already cover.'),
+],
+'google-saif': [
+ (INTRO + " This one is Google's Secure AI Framework, safe.", .5, INTRO + " This one is Google's Secure AI Framework, SAIF."),
+ ('Safe draws an AI system the way an engineer would: four areas, from the data to the product, with twelve components.', .6, 'SAIF draws an AI system the way an engineer would: four areas, from the data to the product, with twelve components.'),
+ ('On that drawing it marks fifteen risks, each where it gets in, and twenty-four controls, each with who can apply them.', .6),
+ ("Let's draw one system: a support assistant that answers customers, and can issue refunds.", 1.0),
+ ('Area one, data. Sources are collected, filtered, and become the training data.', .8),
+ ('Risk: data poisoning. A few bad records teach the model a hidden behaviour. The fix: sanitize the training data, and know where every record came from.', .5),
+ ('Area two, infrastructure. The code, the training jobs, the storage, and the serving stack.', .9),
+ ("Risks: someone tampers with the model's source, steals its weights, or swaps the model in production. The fix: an inventory, access controls, integrity checks, and secure-by-default tooling.", .5, "Risks: someone tampers with the model's source, steals its weights, or swaps the model in production. The fix: an inventory, access controls, integrity checks, and secure-by-default tooling."),
+ ('Area three, the model, with input handling in front, and output handling behind.', .9),
+ ('Risk: prompt injection. A message hides an instruction, and the model follows it. The fix: validate inputs, validate outputs, and test against attacks.', .5),
+ ('Area four, the application. Here the assistant becomes an agent, with tools and memory.', .9),
+ ('Risk: rogue actions. The agent issues a refund nobody asked for. The fix: agent permissions, user approval for actions that matter, and observability, so every action can be reviewed.', .5),
+ ('Every risk on the drawing has an owner. The team that builds the model can fix some, the team that uses it fixes others, and six need both.', 1.0),
+ ('Under all of it sit assurance and governance: red teaming, threat detection, incident response, and policy. They apply to every risk.', .8),
+ ('Know where each risk gets in, and who closes it.', .9),
 ],
 'nist-ai-rmf': [
  (INTRO + ' This one is the NIST AI Risk Management Framework.', .5),

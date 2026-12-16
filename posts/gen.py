@@ -1,15 +1,16 @@
-"""Generate five 1080x1350 social posts (one per AI security framework) as HTML, in the Timeplus post style."""
+"""Generate seven 1080x1350 social posts (one per AI security framework) as HTML, in the Timeplus post style."""
 import json, math, html, collections, sys
 import os
 S = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data') + '/'
 def load(f, p):
     s = open(S + f).read(); return json.loads(s[len(p):s.rindex(';')])
-ATL = load('atlas.js', 'window.ATLAS='); MAE = load('maestro.js', 'window.MAESTRO='); RMF = load('rmf.js', 'window.RMF='); GAI = load('genai.js', 'window.GENAI=')
+ATL = load('atlas.js', 'window.ATLAS='); MAE = load('maestro.js', 'window.MAESTRO='); RMF = load('rmf.js', 'window.RMF='); GAI = load('genai.js', 'window.GENAI='); SAI = load('saif.js', 'window.SAIF=')
 e = html.escape
 OUT = os.path.dirname(os.path.abspath(__file__)) + '/'
 
 CSS = """
-@font-face{font-family:I;src:local('Inter')}
+@font-face{font-family:Inter;src:url(../animations/frameworks/iso-42001/fonts/Inter.ttf);font-weight:100 900}
+*{font-optical-sizing:none}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:1080px;height:1350px;background:#f7f6f6;color:#19171d;font-family:Inter,sans-serif}
 .post{position:relative;width:1080px;height:1350px;padding:56px 60px 0;display:flex;flex-direction:column}
@@ -228,11 +229,43 @@ def maestro():
          'Agent attacks <em>cross layers</em>; your threat model must too.', 'A poisoned record (L2) steers the agent (L3) into an action in the ecosystem (L7).',
          'Source: Cloud Security Alliance, MAESTRO (Feb 2025); v2 expected Jan 2027.', css)
 
+# ---------- Google SAIF ----------
+def saif():
+    ctl = lambda rid: [c for g in SAI['controls'] for c in g['items'] if isinstance(c['risks'], list) and rid in c['risks']]
+    who = lambda w: ('<i class="wc"></i>' if 'Creators' in w else '') + ('<i class="wu"></i>' if 'Consumers' in w else '')
+    bands = ''
+    for a in SAI['areas']:
+        rs = [r for r in SAI['risks'] if r['area'] == a['id']]
+        comps = ''.join(f'<span>{e(c["name"])}</span>' for c in a['comps'])
+        cards = ''.join(f'<div class="rc"><p class="rn"><b class="w">{who(r["who"])}</b>{e(r["name"])}</p><p class="rx">{len(ctl(r["id"]))} control{"s" if len(ctl(r["id"])) != 1 else ""}</p></div>' for r in rs)
+        bands += f'<div class="ar"><div class="ah"><b>{e(a["name"])}</b><div class="cp">{comps}</div></div><div class="rs">{cards}</div></div>'
+    groups = ''.join(f'<div class="cg{" all" if all(not isinstance(c["risks"], list) for c in g["items"]) else ""}"><b>{len(g["items"])}</b>{e(g["name"])}</div>' for g in SAI['controls'])
+    ag = ''.join(f'<span>{e(n)}</span>' for n, _ in SAI['agent']['parts'])
+    body = f"""<div class="lg"><p class="cap">Where each risk gets in · from data to the product</p><div class="ld"><span><i class="wc"></i>model creators</span><span><i class="wu"></i>model consumers</span></div></div>
+<div class="fl">{bands}</div>
+<div class="ag"><p class="cap p">Agent extension</p><div class="ap">{ag}</div><p class="an">+ 3 agent controls: user control, permissions, observability</p></div>
+<p class="cap" style="margin-top:14px">24 controls · assurance and governance apply to every risk</p><div class="cgs">{groups}</div>"""
+    css = """.lg{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.ld{display:flex;gap:18px;font-size:15px;font-weight:600;color:#6b6870}.ld span{display:flex;align-items:center;gap:6px}
+.wc,.wu{display:inline-block;width:10px;height:10px;border-radius:50%;background:#d53f8c}.wu{background:#19171d}
+.fl{display:grid;gap:8px}.ar{display:grid;grid-template-columns:200px 1fr;gap:10px;background:#ededed;border-radius:6px;padding:10px}
+.ah b{display:block;font-size:22px;font-weight:800;margin-bottom:6px}.cp{display:flex;flex-direction:column;gap:2px}.cp span{font-size:12.5px;color:#6b6870;line-height:1.25}
+.rs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;align-content:start}.rc{background:#fff;border:2px solid #dedcdf;border-radius:5px;padding:8px 10px}
+.rn{font-size:17px;font-weight:700;line-height:1.2;display:flex;gap:7px;align-items:baseline}.rn .w{display:inline-flex;gap:2px;flex:none}.rn .w i{width:9px;height:9px}
+.rx{font-size:13px;color:#8a878c;margin-top:3px}
+.ag{margin-top:10px;background:#231f2b;color:#fff;border-radius:6px;padding:12px 14px;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-items:center}
+.ag .cap{color:#f472b6}.ap{display:flex;gap:6px}.ap span{font-size:15px;font-weight:600;border:1.5px solid #4b4555;border-radius:5px;padding:5px 9px}.an{grid-column:1/-1;font-size:15px;color:#c9c6cf}
+.cgs{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:8px}.cg{background:#fff;border:2px solid #dedcdf;border-radius:5px;padding:8px 10px;font-size:15px;font-weight:600}.cg b{display:block;font-size:26px;font-weight:800;color:#d53f8c;line-height:1.1}
+.cg.all{background:#ededed}"""
+    page('7-google-saif', 'AI security frameworks · Google SAIF · Dec 2026', 'Google SAIF: 15 AI risks,', 'mapped to where they get in.', body,
+         'Every risk has a <em>place</em> and an <em>owner</em>.', 'Model creators can fix 4 alone, consumers 5; the other 6 need both sides.',
+         'Source: Google, SAIF risk map (saif.google), checked 16 Dec 2026. Names are Google\'s.', css)
+
 # ---------- Cover (for the PDF carousel) ----------
 def cover():
     F = [('ISO/IEC 42001','2023','The AI management system you can certify'),
          ('NIST AI RMF','AI 100-1, v1.0','How an organisation governs AI risk'),
          ('NIST AI 600-1','Generative AI Profile','The 12 risks generative AI adds'),
+         ('Google SAIF','risk map with agents','Where each risk gets in, and who fixes it'),
          ('OWASP Top 10s','LLM and Agentic, 2026','The risks a builder must design against'),
          ('CSA MAESTRO','agentic threat modeling','How to threat-model an agent system'),
          ('MITRE ATLAS','release 2026.11','What attackers actually do to AI')]
@@ -240,10 +273,10 @@ def cover():
     body = f'<div class="cvs">{rows}</div>'
     css = """.ax{display:flex;align-items:center;gap:12px;font-size:16px;font-weight:700;color:#6b6870;letter-spacing:.08em;text-transform:uppercase;margin-top:18px}.ax i{flex:1;height:3px;background:#19171d}
 .cvs{display:grid;gap:12px;position:relative}.cv{display:flex;gap:20px;align-items:center;background:#fff;border:2px solid #dedcdf;border-radius:6px;padding:22px 24px}
-.cv:nth-child(5),.cv:nth-child(6){border:3px solid #d53f8c}.cv>b{font-size:44px;font-weight:800;color:#d53f8c;width:40px}
+.cv:nth-child(6),.cv:nth-child(7){border:3px solid #d53f8c}.cv>b{font-size:44px;font-weight:800;color:#d53f8c;width:40px}
 .cv .n{font-size:28px;font-weight:800;line-height:1.15}.cv .n span{font-size:18px;font-weight:600;color:#6b6870;margin-left:6px}.cv .q{font-size:20px;color:#3d3a42;margin-top:2px}"""
-    page('0-cover', 'AI security frameworks · Dec 2026', 'Six AI security frameworks,', 'one diagram each.', body,
-         'They answer <em>different questions</em>. Use them together.', 'From governance (1) to attacks (6). Swipe for one framework per page.',
-         'Versions checked 12 Dec 2026. Sources on each page.', css)
+    page('0-cover', 'AI security frameworks · Dec 2026', 'Seven AI security frameworks,', 'one diagram each.', body,
+         'They answer <em>different questions</em>. Use them together.', 'From governance (1) to attacks (7). Swipe for one framework per page.',
+         'Versions checked 12–16 Dec 2026. Sources on each page.', css)
 
-for f in (cover, owasp, rmf, genai, iso, atlas, maestro): f()
+for f in (cover, owasp, rmf, genai, iso, saif, atlas, maestro): f()

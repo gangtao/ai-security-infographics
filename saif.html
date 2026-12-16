@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Google SAIF risk map</title>
+<meta name="claude:search" content="Interactive map of Google's Secure AI Framework (SAIF): the AI development lifecycle in four areas (data, infrastructure, model, application) with 12 components, the 15 risks placed where they enter, the 24 controls that address them and who can apply each, plus the agent extension. Click a risk, control or component to read it, or search. Part of a set of AI security framework infographics.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/film.css">
+<style>
+.map{display:grid;gap:8px}
+.area{background:var(--panel);border-radius:12px;padding:10px 12px;display:grid;grid-template-columns:130px minmax(0,1fr);gap:8px 12px;align-items:start}
+.area>h3{margin:0;font-size:15px;font-weight:600;line-height:1.25}
+.area>h3 small{display:block;font-size:12px;color:var(--muted);font-weight:500}
+.area .body{display:grid;gap:8px;min-width:0}
+.comps{display:flex;flex-wrap:wrap;gap:5px}
+.cp{all:unset;box-sizing:border-box;cursor:pointer;font-size:12px;line-height:1.25;padding:5px 8px;border-radius:6px;background:var(--bg);border:1px dashed var(--line);color:var(--muted)}
+.cp:hover{border-color:var(--muted);color:var(--ink)}
+.cp.in{border:1.5px solid var(--accent);color:var(--ink);background:var(--accent-soft)}
+.cp.ex{border:1.5px dashed var(--accent);color:var(--ink)}
+.cp.sel{outline:2px solid var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.rk,.ct{all:unset;min-width:0;box-sizing:border-box;cursor:pointer;font-size:13px;line-height:1.25;padding:6px 9px;border-radius:7px;background:var(--bg);border:1px solid var(--line);display:inline-flex;align-items:center;gap:7px}
+.rk{font-weight:500}
+.rk:hover,.ct:hover{border-color:var(--muted)}
+.rk:focus-visible,.ct:focus-visible,.cp:focus-visible{outline:2px solid var(--accent)}
+.rk.sel,.ct.sel{border-color:var(--accent);background:var(--accent-soft)}
+.rk.on,.ct.on{border-color:var(--accent)}
+.who{display:inline-flex;gap:2px;flex:none}
+.who i{width:8px;height:8px;border-radius:50%;display:block}
+.who .c{background:var(--accent)}.who .u{background:var(--ink)}
+.flow{font-size:12px;color:var(--muted);text-align:center;margin:-2px 0}
+.agent{margin-top:14px;background:var(--ink);color:var(--bg);border-radius:12px;padding:12px 14px}
+.agent>p{font-size:14px;font-weight:600;margin-bottom:8px}
+.agent .parts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:10px}
+.agent .parts div{border:1px solid color-mix(in srgb,var(--bg) 30%,transparent);border-radius:8px;padding:7px 9px;font-size:13px;font-weight:600;line-height:1.25}
+.agent .parts span{display:block;font-weight:400;font-size:12px;opacity:.75;margin-top:2px}
+.agent .rk,.agent .ct{background:transparent;color:var(--bg);border-color:color-mix(in srgb,var(--bg) 35%,transparent)}
+.agent .rk.sel,.agent .ct.sel,.agent .rk.on,.agent .ct.on{background:var(--accent);border-color:var(--accent)}
+.agent .who .u{background:var(--bg)}
+.ctl{margin-top:18px}
+.ctl>h2{font-size:18px;margin-bottom:8px}
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px}
+.grp{background:var(--panel);border-radius:12px;padding:10px 12px}
+.grp h3{margin:0 0 6px;font-size:14px;font-weight:600}
+.grp h3 small{font-weight:500;color:var(--muted);font-size:12px;margin-left:6px}
+.grp .chips{flex-direction:column;align-items:flex-start}
+.panel .tagrow{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.panel .ow{font-size:12px;color:var(--muted);margin-top:6px}
+@media(max-width:760px){.area{grid-template-columns:minmax(0,1fr)}.agent .parts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="index.html"><i></i>AI security frameworks</a>
+<nav class="nav" aria-label="Frameworks"><a href="owasp.html">OWASP Top 10s</a><a href="nist-ai-rmf.html">NIST AI RMF</a><a href="nist-ai-600-1.html">NIST AI 600-1</a><a href="iso-42001.html">ISO/IEC 42001</a><a href="saif.html" aria-current="page">Google SAIF</a><a href="mitre-atlas.html">MITRE ATLAS</a><a href="maestro.html">CSA MAESTRO</a></nav></div></header>
+<div class="views"><div class="wrap"><div class="switch" role="group" aria-label="View"><button data-view="poster" aria-pressed="true">Poster</button><button data-view="live" aria-pressed="false">Interactive</button></div><button class="watch" data-film="animations/frameworks/google-saif/google-saif-720p.mp4" data-poster="animations/frameworks/google-saif/poster.jpg" data-title="Google SAIF, explained (2:25)" aria-label="Watch the Google SAIF explainer film (2:25)"><span class="play" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M3 1.5 12 7 3 12.5Z" fill="currentColor"/></svg></span><span>Watch<span class="more"> the explainer</span></span><span class="len">2:25</span></button><a class="dl" href="posts/7-google-saif.png">PNG, 2160×2700</a></div></div>
+<section class="band poster"><img src="posts/7-google-saif.png" alt="Poster summarising this framework in one diagram" width="1080" height="1350"></section>
+
+<section class="band hero"><div class="wrap">
+<div>
+<h1>Fifteen AI risks, placed where they enter the system, each with the controls that stop them</h1>
+<p class="lede">Google's Secure AI Framework (SAIF) maps how an AI system is built, from data to model to application, shows where each risk gets in, and names the controls that address it and who can apply them: the team that builds the model, the team that uses it, or both.</p>
+<p class="note"><b>Agents added.</b> SAIF was introduced in June 2023 with six core elements. Its risk map now has an extension for agents, with three agent controls. saif.google shows no version number or date; this page follows the site as of 16 Dec 2026.</p>
+</div>
+<div class="facts">
+<div><b>4</b><span>areas, 12 components</span></div>
+<div><b>15</b><span>risks</span></div>
+<div><b>24</b><span>controls</span></div>
+<div><b>6</b><span>core elements</span></div>
+</div>
+</div></section>
+
+<main class="band"><div class="wrap stage">
+<div>
+<div class="tools"><input id="q" class="search" type="search" placeholder="Search risks and controls, e.g. poisoning, agent" aria-label="Search risks and controls">
+<div class="legend"><span><span class="who"><i class="c"></i></span>model creators can mitigate</span><span><span class="who"><i class="u"></i></span>model consumers can mitigate</span></div></div>
+<div class="map" id="map"></div>
+<div class="agent" id="agent"></div>
+<section class="ctl"><h2>Controls, by where they apply</h2><div class="groups" id="groups"></div></section>
+</div>
+<aside class="panel" id="panel" aria-live="polite"></aside>
+</div></main>
+
+<footer class="band foot"><div class="wrap">
+Sources, checked 16 Dec 2026:
+<ul>
+<li><a href="https://saif.google/secure-ai-framework/saif-map">SAIF Risk Map</a>, <a href="https://saif.google/secure-ai-framework/components">components</a>, <a href="https://saif.google/secure-ai-framework/risks">risks</a> and <a href="https://saif.google/secure-ai-framework/controls">controls</a> (saif.google)</li>
+<li><a href="https://saif.google/secure-ai-framework/focus-on-agents">SAIF, Focus on Agents</a></li>
+<li><a href="https://blog.google/technology/safety-security/introducing-googles-secure-ai-framework/">Google, Introducing Google's Secure AI Framework (8 Jun 2023)</a>, for the six core elements</li>
+</ul>
+Risk, control and component names are Google's; the one-line descriptions are in our own words. Where a risk sits on the map is our reading of the site's "introduced" text. Links to OWASP items are our own mapping, not part of SAIF.
+</div></footer>
+
+<script src="data/saif.js"></script>
+<script src="assets/common.js"></script>
+<script src="assets/film.js"></script>
+<script>
+{
+const {esc, $, $$} = U;
+const D = SAIF, IT = {};
+D.areas.forEach(a => { IT[a.id] = {k:'area', a}; a.comps.forEach(c => IT[c.id] = {k:'comp', c, a}); });
+D.risks.forEach(r => IT[r.id] = {k:'risk', r});
+D.controls.forEach(g => g.items.forEach(c => IT[c.id] = {k:'ctl', c, g}));
+const CTL = Object.values(IT).filter(x => x.k === 'ctl');
+const ctlFor = rid => CTL.filter(x => Array.isArray(x.c.risks) && x.c.risks.includes(rid));
+const general = CTL.filter(x => !Array.isArray(x.c.risks));
+const OW = {LLM01:'Prompt Injection',LLM02:'Sensitive Information Disclosure',LLM03:'Excessive Agency',LLM04:'Supply Chain',LLM05:'Data and Model Poisoning',LLM06:'Unbounded Consumption',LLM08:'Hidden Context Exposure',LLM10:'Improper Output Handling',
+  ASI01:'Agent Goal Hijack',ASI02:'Tool Misuse and Exploitation',ASI04:'Agentic Supply Chain Vulnerabilities',ASI05:'Unexpected Code Execution',ASI06:'Memory and Context Poisoning',ASI10:'Rogue Agents'};
+const dots = w => `<span class="who" aria-hidden="true">${/Creators/.test(w) ? '<i class="c"></i>' : ''}${/Consumers/.test(w) ? '<i class="u"></i>' : ''}</span>`;
+const rk = r => `<button class="rk fade" data-id="${r.id}" title="${esc(r.who)}">${dots(r.who)}${esc(r.name)}</button>`;
+const ct = c => `<button class="ct fade" data-id="${c.id}">${dots(c.who)}${esc(c.name)}</button>`;
+U.known(Object.keys(IT));
+$('#map').innerHTML = D.areas.map((a, i) => (i ? '<p class="flow" aria-hidden="true">↓</p>' : '') + `<div class="area"><h3>${esc(a.name)}<small>${D.risks.filter(r => r.area === a.id).length} risks enter here</small></h3><div class="body">
+  <div class="comps">${a.comps.map(c => `<button class="cp fade" data-id="${c.id}">${esc(c.name)}</button>`).join('')}</div>
+  <div class="chips">${D.risks.filter(r => r.area === a.id).map(rk).join('')}</div></div></div>`).join('');
+const AG = D.agent, byName = n => CTL.find(x => x.c.name === n).c;
+$('#agent').innerHTML = `<p>Focus on agents: the agent component, opened up</p><div class="parts">${AG.parts.map(([n, s]) => `<div>${esc(n)}<span>${esc(s)}</span></div>`).join('')}</div>
+  <div class="chips">${AG.risks.map(id => rk(IT[id].r)).join('')}${AG.controls.map(n => ct(byName(n))).join('')}</div>`;
+$('#groups').innerHTML = D.controls.map(g => `<div class="grp"><h3>${esc(g.name)}<small>${g.items.length}${g.items.every(c => !Array.isArray(c.risks)) ? ', apply to all risks' : ''}</small></h3><div class="chips">${g.items.map(ct).join('')}</div></div>`).join('');
+let q = '';
+const links = ids => `<div class="links">${ids.map(i => `<button data-go="${i}">${esc((IT[i].r || IT[i].c).name)}</button>`).join('')}</div>`;
+const compName = id => IT[id].c.name;
+function mark(on, sel, inn, ex) {
+  $$('.rk,.ct').forEach(b => { b.classList.toggle('sel', b.dataset.id === sel); b.classList.toggle('on', on.has(b.dataset.id)); });
+  $$('.cp').forEach(b => { b.classList.toggle('sel', b.dataset.id === sel); b.classList.toggle('in', inn.has(b.dataset.id)); b.classList.toggle('ex', ex.has(b.dataset.id) && !inn.has(b.dataset.id)); });
+}
+function show(id) {
+  const x = IT[id], P = $('#panel');
+  const text = y => (y.r || y.c).name + ' ' + (y.r || y.c).d;
+  $$('.rk,.ct').forEach(b => { const hit = q && text(IT[b.dataset.id]).toLowerCase().includes(q); b.classList.toggle('dim', !!q && !hit); });
+  if (q) {
+    mark(new Set(), '', new Set(), new Set());
+    const hits = Object.entries(IT).filter(([, y]) => (y.k === 'risk' || y.k === 'ctl') && text(y).toLowerCase().includes(q)).map(([k]) => k);
+    P.innerHTML = `<p class="kicker">Search</p><h2>${hits.length} match${hits.length === 1 ? '' : 'es'}</h2>${hits.length ? links(hits) : '<p class="muted">Nothing matches.</p>'}`;
+    return;
+  }
+  if (!x) {
+    mark(new Set(), '', new Set(), new Set());
+    P.innerHTML = `<p class="kicker">How to read this</p><h2>Where each risk gets in</h2><p class="muted">The four bands follow an AI system from its data to the product people use. Each risk sits in the band where it is introduced. Pick a risk to see the parts of the system that expose it and the controls that address it. The dots say who can mitigate: pink for the team that builds the model, dark for the team that uses it.</p>
+    <h3>The six core elements (2023)</h3><ol class="muted" style="margin:0;padding-left:18px">${D.elements.map(e => `<li>${esc(e)}</li>`).join('')}</ol>
+    <h3>Assurance and governance</h3><p class="muted">These eight controls apply to every risk, so the map does not tie them to one.</p>`;
+    return;
+  }
+  if (x.k === 'risk') {
+    const r = x.r, cs = ctlFor(r.id);
+    mark(new Set(cs.map(c => c.c.id)), r.id, new Set([r.at]), new Set(r.exposed));
+    P.innerHTML = `<p class="kicker">Risk · ${esc(IT[r.area].a.name)}</p><h2>${esc(r.name)}</h2><div class="tagrow"><span class="tag">${dots(r.who)} Who can mitigate: ${esc(r.who)}</span></div><p>${esc(r.d)}</p>
+    <h3>Gets in at</h3>${links([r.at])}<h3>Exposed in</h3>${links(r.exposed)}
+    <h3>${cs.length} controls address it</h3>${links(cs.map(c => c.c.id))}<p class="muted" style="margin-top:8px">Plus the eight assurance and governance controls, which apply to every risk.</p>
+    ${r.owasp.length ? `<h3>Closest OWASP items</h3><div class="links">${r.owasp.map(o => `<a class="tag" href="owasp.html#${o}">${o} ${esc(OW[o])}</a>`).join('')}</div><p class="ow">Our mapping, not part of SAIF.</p>` : ''}`;
+  } else if (x.k === 'ctl') {
+    const c = x.c, rs = Array.isArray(c.risks) ? c.risks : [];
+    mark(new Set(rs), c.id, new Set(), new Set());
+    P.innerHTML = `<p class="kicker">Control · ${esc(x.g.name)}</p><h2>${esc(c.name)}</h2><div class="tagrow"><span class="tag">${dots(c.who)} Who can apply it: ${esc(c.who)}</span></div><p>${esc(c.d)}</p>
+    <h3>Risks it addresses</h3>${rs.length ? links(rs) : `<p class="muted">${c.risks === 'all' ? 'All fifteen risks.' : 'Varies with the product and its users.'}</p>`}`;
+  } else if (x.k === 'comp') {
+    const c = x.c, inn = D.risks.filter(r => r.at === c.id), ex = D.risks.filter(r => r.exposed.includes(c.id) && r.at !== c.id);
+    mark(new Set([...inn, ...ex].map(r => r.id)), c.id, new Set([c.id]), new Set());
+    P.innerHTML = `<p class="kicker">Component · ${esc(x.a.name)}</p><h2>${esc(c.name)}</h2><p>${esc(c.desc)}</p>
+    <h3>Risks that get in here</h3>${inn.length ? links(inn.map(r => r.id)) : '<p class="muted">None on our reading of the map.</p>'}
+    <h3>Risks exposed here</h3>${ex.length ? links(ex.map(r => r.id)) : '<p class="muted">None besides those above.</p>'}`;
+  }
+}
+$('#q').addEventListener('input', e => { q = e.target.value.trim().toLowerCase(); show(location.hash.slice(1)); });
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-id],[data-go]'); if (!t) return;
+  q = ''; $('#q').value = '';
+  U.pick(t.dataset.id || t.dataset.go); U.reveal($('#panel'));
+});
+U.route(show);
+}
+</script>
+</body>
+</html>

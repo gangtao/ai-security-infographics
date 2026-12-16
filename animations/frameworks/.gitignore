@@ -8,3 +8,4 @@
 /*/*.mp4
 !/*/*-720p.mp4
 /*/assets/
+*/tts.log
