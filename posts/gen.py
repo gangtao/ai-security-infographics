@@ -1,15 +1,16 @@
-"""Generate five 1080x1350 social posts (one per AI security framework) as HTML, in the Timeplus post style."""
+"""Generate seven 1080x1350 social posts (one per AI security framework) as HTML, in the Timeplus post style."""
 import json, math, html, collections, sys
 import os
 S = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data') + '/'
 def load(f, p):
     s = open(S + f).read(); return json.loads(s[len(p):s.rindex(';')])
-ATL = load('atlas.js', 'window.ATLAS='); MAE = load('maestro.js', 'window.MAESTRO='); RMF = load('rmf.js', 'window.RMF='); GAI = load('genai.js', 'window.GENAI=')
+ATL = load('atlas.js', 'window.ATLAS='); MAE = load('maestro.js', 'window.MAESTRO='); RMF = load('rmf.js', 'window.RMF='); GAI = load('genai.js', 'window.GENAI='); SAI = load('saif.js', 'window.SAIF=')
 e = html.escape
 OUT = os.path.dirname(os.path.abspath(__file__)) + '/'
 
 CSS = """
-@font-face{font-family:I;src:local('Inter')}
+@font-face{font-family:Inter;src:url(../animations/frameworks/iso-42001/fonts/Inter.ttf);font-weight:100 900}
+*{font-optical-sizing:none}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:1080px;height:1350px;background:#f7f6f6;color:#19171d;font-family:Inter,sans-serif}
 .post{position:relative;width:1080px;height:1350px;padding:56px 60px 0;display:flex;flex-direction:column}
@@ -228,11 +229,75 @@ def maestro():
          'Agent attacks <em>cross layers</em>; your threat model must too.', 'A poisoned record (L2) steers the agent (L3) into an action in the ecosystem (L7).',
          'Source: Cloud Security Alliance, MAESTRO (Feb 2025); v2 expected Jan 2027.', css)
 
+# ---------- Google SAIF ----------
+def saif():
+    ctl = lambda rid: [c for g in SAI['controls'] for c in g['items'] if isinstance(c['risks'], list) and rid in c['risks']]
+    WR = '<svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>'
+    PR = '<svg viewBox="0 0 24 24"><rect x="2" y="2.5" width="15" height="11" rx="1.5"/><path d="M2 6h15"/><circle cx="15.5" cy="13.5" r="3.2"/><path d="M9.5 22.5a6 6 0 0 1 12 0"/></svg>'
+    cr = f'<i class="oi cr">{WR}</i>'; co = f'<i class="oi co">{PR}</i>'
+    def who(w):
+        c, u = 'Creators' in w, 'Consumers' in w
+        return f'<span class="own">{cr if c else ""}{co if u else ""}<em>{"Both" if c and u else "Creators" if c else "Consumers"}</em></span>'
+    ICON = {'data': '<svg viewBox="0 0 40 40"><ellipse cx="20" cy="9" rx="13" ry="5"/><path d="M7 9v22c0 3 6 5 13 5s13-2 13-5V9M7 20c0 3 6 5 13 5s13-2 13-5"/></svg>',
+            'infra': '<svg viewBox="0 0 40 40"><rect x="7" y="5" width="26" height="9" rx="2"/><rect x="7" y="16" width="26" height="9" rx="2"/><rect x="7" y="27" width="26" height="9" rx="2"/><circle cx="12" cy="9.5" r="1.3"/><circle cx="12" cy="20.5" r="1.3"/><circle cx="12" cy="31.5" r="1.3"/></svg>',
+            'model': '<svg viewBox="0 0 40 40"><path d="M20 3 35 11.5v17L20 37 5 28.5v-17Z"/><circle cx="13" cy="15" r="2.4"/><circle cx="13" cy="25" r="2.4"/><circle cx="27" cy="20" r="2.4"/><path d="M15 15.5 25 19.5M15 24.5 25 20.5"/></svg>',
+            'app': '<svg viewBox="0 0 40 40"><rect x="5" y="6" width="22" height="18" rx="3"/><path d="M10 24v6l6-6"/><path d="M27 34V26l5-6 4 3M32 20l-2-5"/><circle cx="27" cy="34" r="2"/></svg>'}
+    rows = ''; num = 0; one = 0
+    for k, a in enumerate(SAI['areas']):
+        order = [c['id'] for c in a['comps']]; rs = sorted([r for r in SAI['risks'] if r['area'] == a['id']], key=lambda r: order.index(r['at']))
+        def tag(r, side):
+            nonlocal num, one
+            num = SAI['risks'].index(r) + 1; n = len(ctl(r['id'])); one += n == 1
+            blocks = ''.join('<b></b>' for _ in range(n))
+            return f'<div class="tg {side}" data-at="{r["at"]}"><p class="tn"><span class="tri">{num}</span>{e(r["name"])}</p><p class="tm">{who(r["who"])}<span class="bl">{blocks}</span>{n} control{"s" if n != 1 else ""}</p></div>'
+        half = (len(rs) + 1) // 2
+        L = ''.join(tag(r, 'l') for r in rs[:half]); R = ''.join(tag(r, 'r') for r in rs[half:])
+        comps = ' · '.join(e(c['name']) for c in a['comps'])
+        cps = ''.join('<p class="cp" data-c="%s"><i></i>%s</p>' % (c['id'], e(c['name'])) for c in a['comps'])
+        rows += f'<div class="st"><div class="sl">{L}</div><div class="cl"><p class="sg"><i class="ic">{ICON[a["id"]]}</i><b>{e(a["name"])}</b></p>{cps}</div><div class="sr">{R}</div></div>'
+    body = f"""<div class="lg"><p class="cap">Where each risk gets in</p><div class="ld"><span><i class="oi cr">{WR}</i>Model creators</span><span><i class="oi co">{PR}</i>Model consumers</span><span><b class="bk"></b>= 1 control</span></div></div>
+<div class="flow">{rows}<svg class="wires"></svg></div>
+<script>addEventListener('load',()=>{{const F=document.querySelector('.flow'),S=F.querySelector('svg.wires'),fb=F.getBoundingClientRect();let h='';
+F.querySelectorAll('.tg').forEach(t=>{{const c=t.closest('.st').querySelector('.cp[data-c="'+t.dataset.at+'"] i');if(!c)return;const a=t.getBoundingClientRect(),d=c.getBoundingClientRect(),L=t.classList.contains('l');
+const x1=(L?a.right:a.left)-fb.left,y1=a.top+a.height/2-fb.top,cp=c.parentElement.getBoundingClientRect(),x2=(L?cp.left:cp.right)-fb.left,y2=d.top+d.height/2-fb.top,mx=(x1+x2)/2;
+h+=`<path d="M${{x1}} ${{y1}} C${{mx}} ${{y1}} ${{mx}} ${{y2}} ${{x2}} ${{y2}}"/><circle cx="${{x2}}" cy="${{y2}}" r="3.5"/>`}});S.innerHTML=h}})</script>
+<div class="slab"><b>+ 8 assurance &amp; governance controls under every risk</b><span>red teaming · vulnerability management · threat detection · incident response · policies · product and risk governance</span></div>"""
+    css = """.lg{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.ld{display:flex;gap:16px;font-size:14px;font-weight:600;color:#6b6870;align-items:center}.ld span{display:flex;align-items:center;gap:6px}
+.wc,.wu{display:inline-block;width:10px;height:10px;border-radius:50%;background:#d53f8c}.wu{background:#19171d}.bk{display:inline-block;width:9px;height:14px;border-radius:2px;background:#d53f8c}
+.flow{position:relative;display:grid;gap:8px}
+.flow:before{content:'';position:absolute;left:50%;top:6px;bottom:-26px;width:8px;margin-left:-4px;background:#d53f8c;border-radius:4px}
+.st{display:grid;grid-template-columns:1fr 262px 1fr;gap:0 24px;align-items:center;position:relative}
+.cl{position:relative;z-index:1;display:grid;gap:3px;justify-items:center}
+.sg{display:flex;align-items:center;gap:8px;background:#d53f8c;color:#fff;border-radius:22px;padding:3px 14px 3px 4px;margin-bottom:1px}.sg .ic{width:30px;height:30px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.sg svg{width:22px;height:22px;fill:none;stroke:#d53f8c;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.sg b{font-size:21px;font-weight:800}
+.cp{display:flex;align-items:center;gap:7px;background:#fff;border:2px solid #f0bfd8;border-radius:16px;padding:2px 10px 2px 4px;font-size:13.5px;font-weight:700;color:#19171d;line-height:1.15;max-width:262px;white-space:nowrap;text-align:left}
+.cp i{flex:none;width:14px;height:14px;border-radius:50%;background:#fff;border:3.5px solid #d53f8c}
+svg.wires{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:visible}svg.wires path{fill:none;stroke:#d53f8c;stroke-width:2;opacity:.7}svg.wires circle{fill:#d53f8c}
+.tg:after{display:none}
+.sl,.sr{display:grid;gap:6px}
+.tg{position:relative;background:#fff;border:2px solid #dedcdf;border-radius:8px;padding:6px 11px 7px}
+.tg:after{content:'';position:absolute;top:50%;width:28px;border-top:2px dashed #c9c6cf}.tg.l:after{left:100%}.tg.r:after{right:100%}
+.tn{font-size:17px;font-weight:700;line-height:1.2;display:flex;gap:8px;align-items:center}
+.tri{flex:none;width:26px;height:23px;display:grid;place-items:end center;padding-bottom:1px;font-size:12px;font-weight:800;color:#fff;background:#d53f8c;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.tm{display:flex;align-items:center;gap:8px;font-size:14px;color:#6b6870;margin-top:3px;font-weight:600}.tm .w{display:inline-flex;gap:3px}.tm .w i{width:9px;height:9px}
+.bl{display:inline-flex;gap:3px}.bl b{width:9px;height:14px;border-radius:2px;background:#d53f8c}
+.ow{display:inline-block;font-size:13.5px;font-weight:800;line-height:1;padding:4px 7px;border-radius:4px;color:#fff;background:#d53f8c;white-space:nowrap}.ow.co{background:#19171d}.ow.bo{background:linear-gradient(90deg,#d53f8c 50%,#19171d 50%)}
+.ld{gap:8px!important;font-size:14px!important}.ld span.ow{font-size:12.5px}
+.own{display:inline-flex;align-items:center;gap:3px;margin-right:2px}.own em{font-style:normal;font-size:14px;font-weight:800;color:#19171d;margin-left:3px}
+.oi{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:7px;background:#d53f8c}.oi.co{background:#19171d}.oi svg{width:19px;height:19px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ld .oi{width:26px;height:26px}.ld .oi svg{width:17px;height:17px}
+.slab{position:relative;z-index:1;margin-top:16px;background:repeating-linear-gradient(135deg,#ededed 0 10px,#e4e2e5 10px 20px);border:2px solid #cfcdd0;border-radius:8px;padding:11px 16px;text-align:center}
+.slab b{display:block;font-size:19px;font-weight:800}.slab span{display:block;font-size:13.5px;color:#6b6870;margin-top:2px}"""
+    page('7-google-saif', 'AI security frameworks · Google SAIF · Dec 2026', 'Google SAIF: where each AI risk', 'gets in, and who closes it.', body,
+         'Every risk has a <em>place</em> and an <em>owner</em>.', f'Creators fix 4, consumers 5, and 6 need both.<br>{one} risks rest on one control: check those first.',
+         "Source: Google, SAIF risk map (saif.google), checked 16 Dec 2026. Names are Google's.", css)
+
 # ---------- Cover (for the PDF carousel) ----------
 def cover():
     F = [('ISO/IEC 42001','2023','The AI management system you can certify'),
          ('NIST AI RMF','AI 100-1, v1.0','How an organisation governs AI risk'),
          ('NIST AI 600-1','Generative AI Profile','The 12 risks generative AI adds'),
+         ('Google SAIF','risk map with agents','Where each risk gets in, and who fixes it'),
          ('OWASP Top 10s','LLM and Agentic, 2026','The risks a builder must design against'),
          ('CSA MAESTRO','agentic threat modeling','How to threat-model an agent system'),
          ('MITRE ATLAS','release 2026.11','What attackers actually do to AI')]
@@ -240,10 +305,10 @@ def cover():
     body = f'<div class="cvs">{rows}</div>'
     css = """.ax{display:flex;align-items:center;gap:12px;font-size:16px;font-weight:700;color:#6b6870;letter-spacing:.08em;text-transform:uppercase;margin-top:18px}.ax i{flex:1;height:3px;background:#19171d}
 .cvs{display:grid;gap:12px;position:relative}.cv{display:flex;gap:20px;align-items:center;background:#fff;border:2px solid #dedcdf;border-radius:6px;padding:22px 24px}
-.cv:nth-child(5),.cv:nth-child(6){border:3px solid #d53f8c}.cv>b{font-size:44px;font-weight:800;color:#d53f8c;width:40px}
+.cv:nth-child(6),.cv:nth-child(7){border:3px solid #d53f8c}.cv>b{font-size:44px;font-weight:800;color:#d53f8c;width:40px}
 .cv .n{font-size:28px;font-weight:800;line-height:1.15}.cv .n span{font-size:18px;font-weight:600;color:#6b6870;margin-left:6px}.cv .q{font-size:20px;color:#3d3a42;margin-top:2px}"""
-    page('0-cover', 'AI security frameworks · Dec 2026', 'Six AI security frameworks,', 'one diagram each.', body,
-         'They answer <em>different questions</em>. Use them together.', 'From governance (1) to attacks (6). Swipe for one framework per page.',
-         'Versions checked 12 Dec 2026. Sources on each page.', css)
+    page('0-cover', 'AI security frameworks · Dec 2026', 'Seven AI security frameworks,', 'one diagram each.', body,
+         'They answer <em>different questions</em>. Use them together.', 'From governance (1) to attacks (7). Swipe for one framework per page.',
+         'Versions checked 12–16 Dec 2026. Sources on each page.', css)
 
-for f in (cover, owasp, rmf, genai, iso, atlas, maestro): f()
+for f in (cover, owasp, rmf, genai, iso, saif, atlas, maestro): f()

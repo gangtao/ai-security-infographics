@@ -4,9 +4,9 @@
 set -e
 LIB=${LIB:-$HOME/lemo-opuscar}; export LIB; PY="$LIB/.venv/bin/python"
 R=$(cd "$(dirname "$0")/.." && pwd); FPS=${2:-30}
-if [ "$1" = all ]; then for f in nist-ai-rmf nist-ai-600-1 iso-42001 mitre-atlas csa-maestro; do sh "$0" "$R/$f" "$FPS"; done; exit; fi
+if [ "$1" = all ]; then for f in nist-ai-rmf nist-ai-600-1 iso-42001 google-saif mitre-atlas csa-maestro; do sh "$0" "$R/$f" "$FPS"; done; exit; fi
 case "$1" in /*) S="$1";; *) S="$R/$1";; esac; S=$(cd "$S" && pwd); NAME=$(basename "$S")
-case "$NAME" in nist-ai-rmf) P=67;; nist-ai-600-1) P=74;; iso-42001) P=50;; *) P=60;; esac; POSTER=${POSTER:-$P}
+case "$NAME" in google-saif) P=48;; nist-ai-rmf) P=67;; nist-ai-600-1) P=74;; iso-42001) P=50;; *) P=60;; esac; POSTER=${POSTER:-$P}
 python3 "$R/lib/scripts.py"
 if [ ! -f "$S/voice/out/dur.json" ] || [ "$S/voice/lines.json" -nt "$S/voice/out/dur.json" ]; then
   "$PY" "$LIB/core/tts/tts.py" "$S/voice/lines.json" "$S/voice/out"; "$PY" "$LIB/core/tts/asr_check.py" "$S/voice/lines.json" "$S/voice/out" --lang en || true

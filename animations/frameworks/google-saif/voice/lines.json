@@ -1,0 +1,114 @@
+[
+ {
+  "id": "v1",
+  "text": "AI security frameworks, explained. This one is Google's Secure AI Framework, safe.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.5,
+  "sub": "AI security frameworks, explained. This one is Google's Secure AI Framework, SAIF.",
+  "asr": "AI security frameworks, explained. This one is Google's Secure AI Framework, SAIF."
+ },
+ {
+  "id": "v2",
+  "text": "Safe draws an AI system the way an engineer would: four areas, from the data to the product, with twelve components.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.6,
+  "sub": "SAIF draws an AI system the way an engineer would: four areas, from the data to the product, with twelve components.",
+  "asr": "SAIF draws an AI system the way an engineer would: four areas, from the data to the product, with twelve components."
+ },
+ {
+  "id": "v3",
+  "text": "On that drawing it marks fifteen risks, each where it gets in, and twenty-four controls, each with who can apply them.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.6
+ },
+ {
+  "id": "v4",
+  "text": "Let's draw one system: a support assistant that answers customers, and can issue refunds.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 1.0
+ },
+ {
+  "id": "v5",
+  "text": "Area one, data. Sources are collected, filtered, and become the training data.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.8
+ },
+ {
+  "id": "v6",
+  "text": "Risk: data poisoning. A few bad records teach the model a hidden behaviour. The fix: sanitize the training data, and know where every record came from.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.5
+ },
+ {
+  "id": "v7",
+  "text": "Area two, infrastructure. The code, the training jobs, the storage, and the serving stack.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.9
+ },
+ {
+  "id": "v8",
+  "text": "Risks: someone tampers with the model's source, steals its weights, or swaps the model in production. The fix: an inventory, access controls, integrity checks, and secure-by-default tooling.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.5,
+  "sub": "Risks: someone tampers with the model's source, steals its weights, or swaps the model in production. The fix: an inventory, access controls, integrity checks, and secure-by-default tooling.",
+  "asr": "Risks: someone tampers with the model's source, steals its weights, or swaps the model in production. The fix: an inventory, access controls, integrity checks, and secure-by-default tooling."
+ },
+ {
+  "id": "v9",
+  "text": "Area three, the model, with input handling in front, and output handling behind.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.9
+ },
+ {
+  "id": "v10",
+  "text": "Risk: prompt injection. A message hides an instruction, and the model follows it. The fix: validate inputs, validate outputs, and test against attacks.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.5
+ },
+ {
+  "id": "v11",
+  "text": "Area four, the application. Here the assistant becomes an agent, with tools and memory.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.9
+ },
+ {
+  "id": "v12",
+  "text": "Risk: rogue actions. The agent issues a refund nobody asked for. The fix: agent permissions, user approval for actions that matter, and observability, so every action can be reviewed.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.5
+ },
+ {
+  "id": "v13",
+  "text": "Every risk on the drawing has an owner. The team that builds the model can fix some, the team that uses it fixes others, and six need both.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 1.0
+ },
+ {
+  "id": "v14",
+  "text": "Under all of it sit assurance and governance: red teaming, threat detection, incident response, and policy. They apply to every risk.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.8
+ },
+ {
+  "id": "v15",
+  "text": "Know where each risk gets in, and who closes it.",
+  "voice": "am_michael",
+  "speed": 0.88,
+  "pause": 0.9,
+  "tail": 4.0
+ }
+]

@@ -1,0 +1,60 @@
+1
+00:00:00,350 --> 00:00:07,641
+AI security frameworks, explained. This one is Google's Secure AI Framework, SAIF.
+
+2
+00:00:07,741 --> 00:00:17,430
+SAIF draws an AI system the way an engineer would: four areas, from the data to the product, with twelve components.
+
+3
+00:00:17,530 --> 00:00:26,022
+On that drawing it marks fifteen risks, each where it gets in, and twenty-four controls, each with who can apply them.
+
+4
+00:00:26,522 --> 00:00:33,351
+Let's draw one system: a support assistant that answers customers, and can issue refunds.
+
+5
+00:00:33,651 --> 00:00:39,630
+Area one, data. Sources are collected, filtered, and become the training data.
+
+6
+00:00:39,630 --> 00:00:51,779
+Risk: data poisoning. A few bad records teach the model a hidden behaviour. The fix: sanitize the training data, and know where every record came from.
+
+7
+00:00:52,179 --> 00:00:58,723
+Area two, infrastructure. The code, the training jobs, the storage, and the serving stack.
+
+8
+00:00:58,723 --> 00:01:13,697
+Risks: someone tampers with the model's source, steals its weights, or swaps the model in production. The fix: an inventory, access controls, integrity checks, and secure-by-default tooling.
+
+9
+00:01:14,097 --> 00:01:20,437
+Area three, the model, with input handling in front, and output handling behind.
+
+10
+00:01:20,437 --> 00:01:32,709
+Risk: prompt injection. A message hides an instruction, and the model follows it. The fix: validate inputs, validate outputs, and test against attacks.
+
+11
+00:01:33,109 --> 00:01:40,020
+Area four, the application. Here the assistant becomes an agent, with tools and memory.
+
+12
+00:01:40,020 --> 00:01:55,135
+Risk: rogue actions. The agent issues a refund nobody asked for. The fix: agent permissions, user approval for actions that matter, and observability, so every action can be reviewed.
+
+13
+00:01:55,635 --> 00:02:06,393
+Every risk on the drawing has an owner. The team that builds the model can fix some, the team that uses it fixes others, and six need both.
+
+14
+00:02:06,693 --> 00:02:17,212
+Under all of it sit assurance and governance: red teaming, threat detection, incident response, and policy. They apply to every risk.
+
+15
+00:02:17,612 --> 00:02:21,198
+Know where each risk gets in, and who closes it.
+
