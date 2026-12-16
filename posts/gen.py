@@ -232,33 +232,47 @@ def maestro():
 # ---------- Google SAIF ----------
 def saif():
     ctl = lambda rid: [c for g in SAI['controls'] for c in g['items'] if isinstance(c['risks'], list) and rid in c['risks']]
-    who = lambda w: ('<i class="wc"></i>' if 'Creators' in w else '') + ('<i class="wu"></i>' if 'Consumers' in w else '')
-    bands = ''
+    who = lambda w: '<span class="ow bo">Both</span>' if ('Creators' in w and 'Consumers' in w) else ('<span class="ow cr">Model creators</span>' if 'Creators' in w else '<span class="ow co">Model consumers</span>')
+    ICON = {'data': '<svg viewBox="0 0 40 40"><ellipse cx="20" cy="9" rx="13" ry="5"/><path d="M7 9v22c0 3 6 5 13 5s13-2 13-5V9M7 20c0 3 6 5 13 5s13-2 13-5"/></svg>',
+            'infra': '<svg viewBox="0 0 40 40"><rect x="7" y="5" width="26" height="9" rx="2"/><rect x="7" y="16" width="26" height="9" rx="2"/><rect x="7" y="27" width="26" height="9" rx="2"/><circle cx="12" cy="9.5" r="1.3"/><circle cx="12" cy="20.5" r="1.3"/><circle cx="12" cy="31.5" r="1.3"/></svg>',
+            'model': '<svg viewBox="0 0 40 40"><path d="M20 3 35 11.5v17L20 37 5 28.5v-17Z"/><circle cx="13" cy="15" r="2.4"/><circle cx="13" cy="25" r="2.4"/><circle cx="27" cy="20" r="2.4"/><path d="M15 15.5 25 19.5M15 24.5 25 20.5"/></svg>',
+            'app': '<svg viewBox="0 0 40 40"><rect x="5" y="6" width="22" height="18" rx="3"/><path d="M10 24v6l6-6"/><path d="M27 34V26l5-6 4 3M32 20l-2-5"/><circle cx="27" cy="34" r="2"/></svg>'}
+    rows = ''; num = 0; one = 0
     for a in SAI['areas']:
         rs = [r for r in SAI['risks'] if r['area'] == a['id']]
-        comps = ''.join(f'<span>{e(c["name"])}</span>' for c in a['comps'])
-        cards = ''.join(f'<div class="rc"><p class="rn"><b class="w">{who(r["who"])}</b>{e(r["name"])}</p><p class="rx">{len(ctl(r["id"]))} control{"s" if len(ctl(r["id"])) != 1 else ""}</p></div>' for r in rs)
-        bands += f'<div class="ar"><div class="ah"><b>{e(a["name"])}</b><div class="cp">{comps}</div></div><div class="rs">{cards}</div></div>'
-    groups = ''.join(f'<div class="cg{" all" if all(not isinstance(c["risks"], list) for c in g["items"]) else ""}"><b>{len(g["items"])}</b>{e(g["name"])}</div>' for g in SAI['controls'])
-    ag = ''.join(f'<span>{e(n)}</span>' for n, _ in SAI['agent']['parts'])
-    body = f"""<div class="lg"><p class="cap">Where each risk gets in · from data to the product</p><div class="ld"><span><i class="wc"></i>model creators</span><span><i class="wu"></i>model consumers</span></div></div>
-<div class="fl">{bands}</div>
-<div class="ag"><p class="cap p">Agent extension</p><div class="ap">{ag}</div><p class="an">+ 3 agent controls: user control, permissions, observability</p></div>
-<p class="cap" style="margin-top:14px">24 controls · assurance and governance apply to every risk</p><div class="cgs">{groups}</div>"""
-    css = """.lg{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}.ld{display:flex;gap:18px;font-size:15px;font-weight:600;color:#6b6870}.ld span{display:flex;align-items:center;gap:6px}
-.wc,.wu{display:inline-block;width:10px;height:10px;border-radius:50%;background:#d53f8c}.wu{background:#19171d}
-.fl{display:grid;gap:8px}.ar{display:grid;grid-template-columns:200px 1fr;gap:10px;background:#ededed;border-radius:6px;padding:10px}
-.ah b{display:block;font-size:22px;font-weight:800;margin-bottom:6px}.cp{display:flex;flex-direction:column;gap:2px}.cp span{font-size:12.5px;color:#6b6870;line-height:1.25}
-.rs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;align-content:start}.rc{background:#fff;border:2px solid #dedcdf;border-radius:5px;padding:8px 10px}
-.rn{font-size:17px;font-weight:700;line-height:1.2;display:flex;gap:7px;align-items:baseline}.rn .w{display:inline-flex;gap:2px;flex:none}.rn .w i{width:9px;height:9px}
-.rx{font-size:13px;color:#8a878c;margin-top:3px}
-.ag{margin-top:10px;background:#231f2b;color:#fff;border-radius:6px;padding:12px 14px;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;align-items:center}
-.ag .cap{color:#f472b6}.ap{display:flex;gap:6px}.ap span{font-size:15px;font-weight:600;border:1.5px solid #4b4555;border-radius:5px;padding:5px 9px}.an{grid-column:1/-1;font-size:15px;color:#c9c6cf}
-.cgs{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:8px}.cg{background:#fff;border:2px solid #dedcdf;border-radius:5px;padding:8px 10px;font-size:15px;font-weight:600}.cg b{display:block;font-size:26px;font-weight:800;color:#d53f8c;line-height:1.1}
-.cg.all{background:#ededed}"""
-    page('7-google-saif', 'AI security frameworks · Google SAIF · Dec 2026', 'Google SAIF: 15 AI risks,', 'mapped to where they get in.', body,
-         'Every risk has a <em>place</em> and an <em>owner</em>.', 'Model creators can fix 4 alone, consumers 5; the other 6 need both sides.',
-         'Source: Google, SAIF risk map (saif.google), checked 16 Dec 2026. Names are Google\'s.', css)
+        def tag(r, side):
+            nonlocal num, one
+            num += 1; n = len(ctl(r['id'])); one += n == 1
+            blocks = ''.join('<b></b>' for _ in range(n))
+            return f'<div class="tg {side}"><p class="tn"><span class="tri">{num}</span>{e(r["name"])}</p><p class="tm">{who(r["who"])}<span class="bl">{blocks}</span>{n} control{"s" if n != 1 else ""}</p></div>'
+        half = (len(rs) + 1) // 2
+        L = ''.join(tag(r, 'l') for r in rs[:half]); R = ''.join(tag(r, 'r') for r in rs[half:])
+        comps = ' · '.join(e(c['name']) for c in a['comps'])
+        rows += f'<div class="st"><div class="sl">{L}</div><div class="nd"><div class="ic">{ICON[a["id"]]}</div><b>{e(a["name"])}</b><span>{comps}</span></div><div class="sr">{R}</div></div>'
+    body = f"""<div class="lg"><p class="cap">Where each risk gets in</p><div class="ld"><span>owner:</span><span class="ow cr">Model creators</span><span class="ow co">Model consumers</span><span class="ow bo">Both</span><span><b class="bk"></b>= 1 control</span></div></div>
+<div class="flow">{rows}</div>
+<div class="slab"><b>+ 8 assurance &amp; governance controls under every risk</b><span>red teaming · vulnerability management · threat detection · incident response · policies · product and risk governance</span></div>"""
+    css = """.lg{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.ld{display:flex;gap:16px;font-size:14px;font-weight:600;color:#6b6870;align-items:center}.ld span{display:flex;align-items:center;gap:6px}
+.wc,.wu{display:inline-block;width:10px;height:10px;border-radius:50%;background:#d53f8c}.wu{background:#19171d}.bk{display:inline-block;width:9px;height:14px;border-radius:2px;background:#d53f8c}
+.flow{position:relative;display:grid;gap:12px}.flow:before{content:'';position:absolute;left:50%;top:20px;bottom:-30px;width:10px;margin-left:-5px;background:repeating-linear-gradient(#d53f8c 0 22px,#f3b9d6 22px 30px);border-radius:5px}
+.st{display:grid;grid-template-columns:1fr 230px 1fr;gap:0 26px;align-items:center;position:relative}
+.nd{position:relative;z-index:1;background:#231f2b;color:#fff;border-radius:14px;padding:12px 14px 13px;text-align:center;box-shadow:none}
+.nd .ic{width:44px;height:44px;margin:0 auto 4px}.nd svg{width:44px;height:44px;fill:none;stroke:#f472b6;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.nd b{display:block;font-size:24px;font-weight:800;letter-spacing:-.01em}.nd span{display:block;font-size:12.5px;line-height:1.3;color:#c9c6cf;margin-top:4px}
+.sl,.sr{display:grid;gap:6px}
+.tg{position:relative;background:#fff;border:2px solid #dedcdf;border-radius:8px;padding:6px 11px 7px}
+.tg:after{content:'';position:absolute;top:50%;width:28px;border-top:2px dashed #c9c6cf}.tg.l:after{left:100%}.tg.r:after{right:100%}
+.tn{font-size:17.5px;font-weight:700;line-height:1.2;display:flex;gap:8px;align-items:center}
+.tri{flex:none;width:26px;height:23px;display:grid;place-items:end center;padding-bottom:1px;font-size:12px;font-weight:800;color:#fff;background:#d53f8c;clip-path:polygon(50% 0,100% 100%,0 100%)}
+.tm{display:flex;align-items:center;gap:8px;font-size:14px;color:#6b6870;margin-top:4px;font-weight:600}.tm .w{display:inline-flex;gap:3px}.tm .w i{width:9px;height:9px}
+.bl{display:inline-flex;gap:3px}.bl b{width:9px;height:14px;border-radius:2px;background:#d53f8c}
+.ow{display:inline-block;font-size:13.5px;font-weight:800;line-height:1;padding:4px 7px;border-radius:4px;color:#fff;background:#d53f8c;white-space:nowrap}.ow.co{background:#19171d}.ow.bo{background:linear-gradient(90deg,#d53f8c 50%,#19171d 50%)}
+.ld{gap:8px!important;font-size:14px!important}.ld span.ow{font-size:12.5px}
+.slab{position:relative;z-index:1;margin-top:16px;background:repeating-linear-gradient(135deg,#ededed 0 10px,#e4e2e5 10px 20px);border:2px solid #cfcdd0;border-radius:8px;padding:11px 16px;text-align:center}
+.slab b{display:block;font-size:19px;font-weight:800}.slab span{display:block;font-size:13.5px;color:#6b6870;margin-top:2px}"""
+    page('7-google-saif', 'AI security frameworks · Google SAIF · Dec 2026', 'Google SAIF: where each AI risk', 'gets in, and who closes it.', body,
+         'Every risk has a <em>place</em> and an <em>owner</em>.', f'Creators fix 4, consumers 5, and 6 need both.<br>{one} risks rest on one control: check those first.',
+         "Source: Google, SAIF risk map (saif.google), checked 16 Dec 2026. Names are Google's.", css)
 
 # ---------- Cover (for the PDF carousel) ----------
 def cover():
