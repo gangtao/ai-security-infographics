@@ -232,42 +232,60 @@ def maestro():
 # ---------- Google SAIF ----------
 def saif():
     ctl = lambda rid: [c for g in SAI['controls'] for c in g['items'] if isinstance(c['risks'], list) and rid in c['risks']]
-    who = lambda w: '<span class="ow bo">Both</span>' if ('Creators' in w and 'Consumers' in w) else ('<span class="ow cr">Model creators</span>' if 'Creators' in w else '<span class="ow co">Model consumers</span>')
+    WR = '<svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>'
+    PR = '<svg viewBox="0 0 24 24"><rect x="2" y="2.5" width="15" height="11" rx="1.5"/><path d="M2 6h15"/><circle cx="15.5" cy="13.5" r="3.2"/><path d="M9.5 22.5a6 6 0 0 1 12 0"/></svg>'
+    cr = f'<i class="oi cr">{WR}</i>'; co = f'<i class="oi co">{PR}</i>'
+    def who(w):
+        c, u = 'Creators' in w, 'Consumers' in w
+        return f'<span class="own">{cr if c else ""}{co if u else ""}<em>{"Both" if c and u else "Creators" if c else "Consumers"}</em></span>'
     ICON = {'data': '<svg viewBox="0 0 40 40"><ellipse cx="20" cy="9" rx="13" ry="5"/><path d="M7 9v22c0 3 6 5 13 5s13-2 13-5V9M7 20c0 3 6 5 13 5s13-2 13-5"/></svg>',
             'infra': '<svg viewBox="0 0 40 40"><rect x="7" y="5" width="26" height="9" rx="2"/><rect x="7" y="16" width="26" height="9" rx="2"/><rect x="7" y="27" width="26" height="9" rx="2"/><circle cx="12" cy="9.5" r="1.3"/><circle cx="12" cy="20.5" r="1.3"/><circle cx="12" cy="31.5" r="1.3"/></svg>',
             'model': '<svg viewBox="0 0 40 40"><path d="M20 3 35 11.5v17L20 37 5 28.5v-17Z"/><circle cx="13" cy="15" r="2.4"/><circle cx="13" cy="25" r="2.4"/><circle cx="27" cy="20" r="2.4"/><path d="M15 15.5 25 19.5M15 24.5 25 20.5"/></svg>',
             'app': '<svg viewBox="0 0 40 40"><rect x="5" y="6" width="22" height="18" rx="3"/><path d="M10 24v6l6-6"/><path d="M27 34V26l5-6 4 3M32 20l-2-5"/><circle cx="27" cy="34" r="2"/></svg>'}
     rows = ''; num = 0; one = 0
-    for a in SAI['areas']:
-        rs = [r for r in SAI['risks'] if r['area'] == a['id']]
+    for k, a in enumerate(SAI['areas']):
+        order = [c['id'] for c in a['comps']]; rs = sorted([r for r in SAI['risks'] if r['area'] == a['id']], key=lambda r: order.index(r['at']))
         def tag(r, side):
             nonlocal num, one
-            num += 1; n = len(ctl(r['id'])); one += n == 1
+            num = SAI['risks'].index(r) + 1; n = len(ctl(r['id'])); one += n == 1
             blocks = ''.join('<b></b>' for _ in range(n))
-            return f'<div class="tg {side}"><p class="tn"><span class="tri">{num}</span>{e(r["name"])}</p><p class="tm">{who(r["who"])}<span class="bl">{blocks}</span>{n} control{"s" if n != 1 else ""}</p></div>'
+            return f'<div class="tg {side}" data-at="{r["at"]}"><p class="tn"><span class="tri">{num}</span>{e(r["name"])}</p><p class="tm">{who(r["who"])}<span class="bl">{blocks}</span>{n} control{"s" if n != 1 else ""}</p></div>'
         half = (len(rs) + 1) // 2
         L = ''.join(tag(r, 'l') for r in rs[:half]); R = ''.join(tag(r, 'r') for r in rs[half:])
         comps = ' · '.join(e(c['name']) for c in a['comps'])
-        rows += f'<div class="st"><div class="sl">{L}</div><div class="nd"><div class="ic">{ICON[a["id"]]}</div><b>{e(a["name"])}</b><span>{comps}</span></div><div class="sr">{R}</div></div>'
-    body = f"""<div class="lg"><p class="cap">Where each risk gets in</p><div class="ld"><span>owner:</span><span class="ow cr">Model creators</span><span class="ow co">Model consumers</span><span class="ow bo">Both</span><span><b class="bk"></b>= 1 control</span></div></div>
-<div class="flow">{rows}</div>
+        cps = ''.join('<p class="cp" data-c="%s"><i></i>%s</p>' % (c['id'], e(c['name'])) for c in a['comps'])
+        rows += f'<div class="st"><div class="sl">{L}</div><div class="cl"><p class="sg"><i class="ic">{ICON[a["id"]]}</i><b>{e(a["name"])}</b></p>{cps}</div><div class="sr">{R}</div></div>'
+    body = f"""<div class="lg"><p class="cap">Where each risk gets in</p><div class="ld"><span><i class="oi cr">{WR}</i>Model creators</span><span><i class="oi co">{PR}</i>Model consumers</span><span><b class="bk"></b>= 1 control</span></div></div>
+<div class="flow">{rows}<svg class="wires"></svg></div>
+<script>addEventListener('load',()=>{{const F=document.querySelector('.flow'),S=F.querySelector('svg.wires'),fb=F.getBoundingClientRect();let h='';
+F.querySelectorAll('.tg').forEach(t=>{{const c=t.closest('.st').querySelector('.cp[data-c="'+t.dataset.at+'"] i');if(!c)return;const a=t.getBoundingClientRect(),d=c.getBoundingClientRect(),L=t.classList.contains('l');
+const x1=(L?a.right:a.left)-fb.left,y1=a.top+a.height/2-fb.top,cp=c.parentElement.getBoundingClientRect(),x2=(L?cp.left:cp.right)-fb.left,y2=d.top+d.height/2-fb.top,mx=(x1+x2)/2;
+h+=`<path d="M${{x1}} ${{y1}} C${{mx}} ${{y1}} ${{mx}} ${{y2}} ${{x2}} ${{y2}}"/><circle cx="${{x2}}" cy="${{y2}}" r="3.5"/>`}});S.innerHTML=h}})</script>
 <div class="slab"><b>+ 8 assurance &amp; governance controls under every risk</b><span>red teaming · vulnerability management · threat detection · incident response · policies · product and risk governance</span></div>"""
     css = """.lg{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}.ld{display:flex;gap:16px;font-size:14px;font-weight:600;color:#6b6870;align-items:center}.ld span{display:flex;align-items:center;gap:6px}
 .wc,.wu{display:inline-block;width:10px;height:10px;border-radius:50%;background:#d53f8c}.wu{background:#19171d}.bk{display:inline-block;width:9px;height:14px;border-radius:2px;background:#d53f8c}
-.flow{position:relative;display:grid;gap:12px}.flow:before{content:'';position:absolute;left:50%;top:20px;bottom:-30px;width:10px;margin-left:-5px;background:repeating-linear-gradient(#d53f8c 0 22px,#f3b9d6 22px 30px);border-radius:5px}
-.st{display:grid;grid-template-columns:1fr 230px 1fr;gap:0 26px;align-items:center;position:relative}
-.nd{position:relative;z-index:1;background:#231f2b;color:#fff;border-radius:14px;padding:12px 14px 13px;text-align:center;box-shadow:none}
-.nd .ic{width:44px;height:44px;margin:0 auto 4px}.nd svg{width:44px;height:44px;fill:none;stroke:#f472b6;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.nd b{display:block;font-size:24px;font-weight:800;letter-spacing:-.01em}.nd span{display:block;font-size:12.5px;line-height:1.3;color:#c9c6cf;margin-top:4px}
+.flow{position:relative;display:grid;gap:8px}
+.flow:before{content:'';position:absolute;left:50%;top:6px;bottom:-26px;width:8px;margin-left:-4px;background:#d53f8c;border-radius:4px}
+.st{display:grid;grid-template-columns:1fr 262px 1fr;gap:0 24px;align-items:center;position:relative}
+.cl{position:relative;z-index:1;display:grid;gap:3px;justify-items:center}
+.sg{display:flex;align-items:center;gap:8px;background:#d53f8c;color:#fff;border-radius:22px;padding:3px 14px 3px 4px;margin-bottom:1px}.sg .ic{width:30px;height:30px;border-radius:50%;background:#fff;display:grid;place-items:center}
+.sg svg{width:22px;height:22px;fill:none;stroke:#d53f8c;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.sg b{font-size:21px;font-weight:800}
+.cp{display:flex;align-items:center;gap:7px;background:#fff;border:2px solid #f0bfd8;border-radius:16px;padding:2px 10px 2px 4px;font-size:13.5px;font-weight:700;color:#19171d;line-height:1.15;max-width:262px;white-space:nowrap;text-align:left}
+.cp i{flex:none;width:14px;height:14px;border-radius:50%;background:#fff;border:3.5px solid #d53f8c}
+svg.wires{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:visible}svg.wires path{fill:none;stroke:#d53f8c;stroke-width:2;opacity:.7}svg.wires circle{fill:#d53f8c}
+.tg:after{display:none}
 .sl,.sr{display:grid;gap:6px}
 .tg{position:relative;background:#fff;border:2px solid #dedcdf;border-radius:8px;padding:6px 11px 7px}
 .tg:after{content:'';position:absolute;top:50%;width:28px;border-top:2px dashed #c9c6cf}.tg.l:after{left:100%}.tg.r:after{right:100%}
-.tn{font-size:17.5px;font-weight:700;line-height:1.2;display:flex;gap:8px;align-items:center}
+.tn{font-size:17px;font-weight:700;line-height:1.2;display:flex;gap:8px;align-items:center}
 .tri{flex:none;width:26px;height:23px;display:grid;place-items:end center;padding-bottom:1px;font-size:12px;font-weight:800;color:#fff;background:#d53f8c;clip-path:polygon(50% 0,100% 100%,0 100%)}
-.tm{display:flex;align-items:center;gap:8px;font-size:14px;color:#6b6870;margin-top:4px;font-weight:600}.tm .w{display:inline-flex;gap:3px}.tm .w i{width:9px;height:9px}
+.tm{display:flex;align-items:center;gap:8px;font-size:14px;color:#6b6870;margin-top:3px;font-weight:600}.tm .w{display:inline-flex;gap:3px}.tm .w i{width:9px;height:9px}
 .bl{display:inline-flex;gap:3px}.bl b{width:9px;height:14px;border-radius:2px;background:#d53f8c}
 .ow{display:inline-block;font-size:13.5px;font-weight:800;line-height:1;padding:4px 7px;border-radius:4px;color:#fff;background:#d53f8c;white-space:nowrap}.ow.co{background:#19171d}.ow.bo{background:linear-gradient(90deg,#d53f8c 50%,#19171d 50%)}
 .ld{gap:8px!important;font-size:14px!important}.ld span.ow{font-size:12.5px}
+.own{display:inline-flex;align-items:center;gap:3px;margin-right:2px}.own em{font-style:normal;font-size:14px;font-weight:800;color:#19171d;margin-left:3px}
+.oi{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:7px;background:#d53f8c}.oi.co{background:#19171d}.oi svg{width:19px;height:19px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ld .oi{width:26px;height:26px}.ld .oi svg{width:17px;height:17px}
 .slab{position:relative;z-index:1;margin-top:16px;background:repeating-linear-gradient(135deg,#ededed 0 10px,#e4e2e5 10px 20px);border:2px solid #cfcdd0;border-radius:8px;padding:11px 16px;text-align:center}
 .slab b{display:block;font-size:19px;font-weight:800}.slab span{display:block;font-size:13.5px;color:#6b6870;margin-top:2px}"""
     page('7-google-saif', 'AI security frameworks · Google SAIF · Dec 2026', 'Google SAIF: where each AI risk', 'gets in, and who closes it.', body,
